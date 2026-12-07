@@ -1,0 +1,91 @@
+{
+  "$schema": "https://github.com/SideStore/sidestore-source-types/raw/main/schema.json",
+  "name": "Ender's Repo",
+  "identifier": "io.github.enderminecraft.enderrepo",
+  "sourceURL": "https://enderminecraft.github.io/source.json",
+  "apps": [
+    {
+      "name": "nX-U8EmuiOS",
+      "bundleIdentifier": "com.telecomadm1145.casioemumsvc",
+      "developerName": "EnderMinecraft",
+      "subtitle": "Casio nX-U8/100 & nX-U16/100 calculator emulator",
+      "localizedDescription": "Unofficial iOS 14.0+ port of CasioEmuMsvc for Casio nX-U8/100 and nX-U16/100 calculators.",
+      "iconURL": "https://raw.githubusercontent.com/EnderMinecraft/nX-U8EmuiOS/pureios/ios/icons/AppIcon60x60@3x.png",
+      "tintColor": "#1E6BFF",
+      "versions": [
+        {
+          "version": "0.0.7b-1",
+          "date": "2026-12-07",
+          "localizedDescription": "### **Fixes:**\r\n\r\n- Fix crash on iOS 16.6.1\r\n- Removed get-task-allow\r\n\r\n**Full Changelog**: https://github.com/EnderMinecraft/ios-port-casioemumsvc/compare/0.0.7b...v0.0.7b-1",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.7b-1/CasioEmuMsvc-0.0.7b-1.ipa",
+          "size": 2892134,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "0.0.7b",
+          "date": "2026-12-07",
+          "localizedDescription": "## What's New:\r\n\r\n### New Features:\r\n- **Online Mode (Beta)**: \r\n- [x] **Navigation**: Browse, search, sign in, and download models from an Online Models server.\r\n- [x] **Custom API Key**: Optional Build Key ID and Build Key inputs in the Online Models menu for testing custom or debug server keys.\r\n\r\n- **Clock Speed Override**: Added a **Clock Speed Override (Hz)** setting in the model Edit sheet so you can customize emulation clock speed per model.\r\n- **Classic UI Toggle**: Added a **Use Classic ImGui UI** switch in both the native Settings sheet and the in-app Theme window so you can switch between the native iOS interface and the classic ImGui UI anytime.\r\n\r\n### Fixes:\r\n- Renaming model now sticks\r\n\r\n**Full Changelog**: https://github.com/EnderMinecraft/ios-port-casioemumsvc/compare/v0.0.6b...0.0.7b",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/0.0.7b/CasioEmuMsvc-0.0.7b.ipa",
+          "size": 2892152,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "0.0.6b",
+          "date": "2026-12-06",
+          "localizedDescription": "## What's Changed\r\n### New Native iOS Model Browser\r\n- **Native Model List**: Browse your calculators in a native iOS-style menu with search, quick filters (**All / Real HW / Emu**), a **Recently Used** section, pull-to-refresh, and swipe-to-delete.\r\n- **Long-Press Preview & Quick Actions**: Press and hold any model to preview its calculator face and details, with quick options to **Launch**, **Edit / Rename**, **Export**, or **Delete**.\r\n- **Flexible Package Import & Export**: Import ROM packages from Files (or via **Open In**), enter passwords directly in a native prompt for encrypted packages, and export models with an option to **skip encryption** before sharing.\r\n- **Built-In Settings Sheet**: Quickly switch themes (**Adaptive**, **Light**, or **Dark**), toggle **Haptic Feedback**, and change between all **9 supported languages** right from the main menu.\r\n- **Smooth Transitions**: Added iOS-style slide animations when opening a calculator or returning to the main menu, replacing the brief black screen flash.\r\n\r\n### In-App Controls & Visual Polish\r\n- **Clean Top Bar Buttons**: Streamlined the in-emulator overlay to compact **Tools** and **Return to Menu** icon buttons, featuring **Liquid Glass** styling on iOS 26+.\r\n- **Smoother Tools Menu**: Redesigned the Tools pop-up as a native iOS sheet with smoother scrolling and full language support matching your selected app language.\r\n- **Improved Fonts & Text**: Switched to the native iOS system font and fixed missing characters (`???`) when using Chinese, Japanese, or Korean.\r\n- **Adaptive Theme Fix**: Fixed a bug where switching back to **Adaptive** theme could leave dark text on a dark background.\r\n- **More Flexible Windows**: You can now resize debugger windows larger than your screen size, with smoother inertial scrolling throughout the app.\r\n\r\n### Stability & Fixes\r\n- Fixed crashes when relaunching a calculator model or switching apps into the background.\r\n- Disabled desktop-only update popups on iOS and added a **Don't Show Again** option to the startup notice.\r\n- Added an official iOS app icon.\r\n* SwiftUI build by @EnderMinecraft in https://github.com/EnderMinecraft/ios-port-casioemumsvc/pull/1\r\n\r\n## New Contributors\r\n* @EnderMinecraft made their first contribution in https://github.com/EnderMinecraft/ios-port-casioemumsvc/pull/1\r\n\r\n**Full Changelog**: https://github.com/EnderMinecraft/ios-port-casioemumsvc/compare/v0.0.5b...v0.0.6b",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.6b/CasioEmuMsvc-0.0.6b.ipa",
+          "size": 2857394,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "0.0.5b",
+          "date": "2026-12-06",
+          "localizedDescription": "### **What's new:**\r\n- Expand support range to iOS 14+\r\n- Adopted better touchscreen experience UI from https://github.com/pkdev-en/CasioEmuMsvc-ios\r\n- Added true Multi-Touch support\r\n- Added fullscreen mode and quick controls\r\n- Added file assoc for .package\r\n- Added auto-save when iOS kills backgrounds app\r\n- Added iOS share sheet & save to photos\r\n- Added landscape split layout\r\n\r\n### **Fixes:**\r\n- Fix a crash after open debug menu and then switch models.\r\n\r\n**Full Changelog**: https://github.com/EnderMinecraft/ios-port-casioemumsvc/compare/v0.0.4b...v0.0.5b",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.5b/CasioEmuMsvc-iOS.ipa",
+          "size": 2785254,
+          "minOSVersion": "14.0"
+        },
+        {
+          "version": "0.0.4b-1",
+          "date": "2026-12-06",
+          "localizedDescription": "Small revision, intergrate touchscreen UI optimization from https://github.com/pkdev-en/CasioEmuMsvc-ios",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.4b-1/CasioEmuMsvc-0.0.4b-1.ipa",
+          "size": 2733286,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.0.4b",
+          "date": "2026-12-06",
+          "localizedDescription": "### **What's New:**\r\n**Model Switcher**: Added a Menu button in emulation mode to switch models without restarting the app.\r\n\r\n**Slightly Smoother Performance**: Reduced rendering and timer overhead on iOS.\r\n\r\n**Cleaner Startup**: Removed the update prompt, added \"Don't show again\" checkbox to copyright prompt. \r\n\r\n**Full Changelog**: https://github.com/EnderMinecraft/ios-port-casioemumsvc/compare/v0.0.3b...v0.0.4b",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.4b/CasioEmuMsvc-0.0.4b.ipa",
+          "size": 2730762,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.0.3b",
+          "date": "2026-12-05",
+          "localizedDescription": "### **Fixes:**\r\n\r\n- Safe area for main menu.\r\n- Auto resize window to match screen resolution.\r\n\r\n**Full Changelog**: https://github.com/EnderMinecraft/ios-port-casioemumsvc/compare/v0.0.2b...v0.0.3b",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.3b/CasioEmuMsvc-0.0.3b.ipa",
+          "size": 2731716,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.0.2b",
+          "date": "2026-12-05",
+          "localizedDescription": "### **What's New:**\r\n**Native Retina Display Support**: Re-enabled full HiDPI rendering in emulation mode for sharp calculator skins, LCD output, and crisp UI text.\r\n\r\n**Notch, Dynamic Island & Home Bar Safe Area**: Repositioned the emulation toolbar and calculator view to respect iOS safe-area insets in both portrait and landscape.\r\n\r\n**App Icon**: Added the CasioEmuMsvc app icon for iPhone and iPad.\r\n\r\n**One-Finger Drag-to-Scroll**: Added smooth single-finger scrolling across model lists, dropdowns, and debug windows without needing to grab the scrollbar.\r\n\r\n### **Fixes:**\r\n**Touch & Toolbar Fixes**: Fixed unresponsive touch controls in emulation mode, aligned the touch/long-press indicator with Retina coordinates, and fixed portrait-mode taps on the top tool selector (Open / Close all).\r\n\r\n**Keyboard Dismissal**: Tapping outside the search box or pressing Return now properly dismisses the iOS on-screen keyboard.",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.2b/CasioEmuMsvc-0.0.2b.ipa",
+          "size": 2730538,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.0.1b",
+          "date": "2026-12-05",
+          "localizedDescription": "First release. \r\n\r\nKnown issue:\r\nBroken UI scale",
+          "downloadURL": "https://github.com/EnderMinecraft/nX-U8EmuiOS/releases/download/v0.0.1b/CasioEmuMsvc-iOS16-TrollStore-LiveContainer.ipa",
+          "size": 2167571,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ]
+}
