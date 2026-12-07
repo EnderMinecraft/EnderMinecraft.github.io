@@ -20,7 +20,7 @@ async function updateReleaseTag(owner, repo, elementId) {
   if (!targetElement) return;
 
   try {
-    const response = await fetch(`https://github.com{owner}/${repo}/releases/latest`);
+    const response = await fetch(`https://github.com/${owner}/${repo}/releases/latest`);
     if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
 
     const data = await response.json();
