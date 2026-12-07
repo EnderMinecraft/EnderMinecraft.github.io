@@ -534,7 +534,7 @@ div.landing-boxes {
 .brutal-card.pink { background: var(--pink); color: var(--black); }
 .brutal-card.yellow { background: var(--yellow); }
 .brutal-card.lime { background: var(--lime); }
-
+.brutal-card.blue { background: var(--blue); }
 .brutal-card .tag {
     align-self: flex-start;
     font-family: var(--font-body);
