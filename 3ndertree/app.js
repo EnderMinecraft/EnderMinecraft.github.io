@@ -33,6 +33,21 @@ const FALLBACK_SLOTS = [
 const TREE_STYLES = [
   { id: "rainbow", src: "./assets/trees/rainbow-thumb.webp", label: "Rainbow" },
   { id: "forest", src: "./assets/trees/forest-thumb.webp", label: "Forest" },
+  { id: "mint", src: "./assets/trees/mint-thumb.webp", label: "Mint" },
+  { id: "ice", src: "./assets/trees/ice-thumb.webp", label: "Ice" },
+  { id: "aurora", src: "./assets/trees/aurora-thumb.webp", label: "Aurora" },
+  { id: "sakura", src: "./assets/trees/sakura-thumb.webp", label: "Sakura" },
+  { id: "lavender", src: "./assets/trees/lavender-thumb.webp", label: "Lavender" },
+  { id: "shortcake", src: "./assets/trees/shortcake-thumb.webp", label: "Shortcake" },
+  { id: "candy", src: "./assets/trees/candy-thumb.webp", label: "Candy" },
+  { id: "gold", src: "./assets/trees/gold-thumb.webp", label: "Gold" },
+  { id: "midnight", src: "./assets/trees/midnight-thumb.webp", label: "Midnight" },
+  { id: "nordic", src: "./assets/trees/nordic-thumb.webp", label: "Nordic" },
+  { id: "retro", src: "./assets/trees/retro-thumb.webp", label: "Retro" },
+  { id: "rose", src: "./assets/trees/rose-thumb.webp", label: "Rose" },
+  { id: "snow", src: "./assets/trees/snow-thumb.webp", label: "Snow" },
+  { id: "velvet", src: "./assets/trees/velvet-thumb.webp", label: "Velvet" },
+
 ];
 
 const READ_STORAGE_KEY = "tree_letters_read_v1";
