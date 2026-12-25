@@ -52,6 +52,66 @@ const TREE_STYLES = [
 
 const READ_STORAGE_KEY = "tree_letters_read_v1";
 const STYLE_STORAGE_KEY = "tree_style_v1";
+const DEFAULT_BG_MUSIC = "./assets/music/we-wish-you-a-merry-christmas-calm-piano-128k.mp3";
+
+function extractYouTubeInfo(text) {
+  if (!text) return null;
+  const m = text.match(
+    /(?:youtu\.be\/|(?:www\.|music\.)?youtube\.com\/(?:watch\?[^\s]*v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/i
+  );
+  if (!m) return null;
+  const videoId = m[1];
+  let start = 0;
+  const tMatch = text.match(/[?&](?:t|start)=(\d+)s?/i);
+  if (tMatch) start = Number(tMatch[1]) || 0;
+  return { videoId, start };
+}
+
+function extractFirstUrl(text) {
+  if (!text) return "";
+  const m = text.match(/https?:\/\/[^\s)]+/i);
+  return m ? m[0].replace(/[.,;]+$/, "") : "";
+}
+
+function buildMusicFallbackLink(rawMusic) {
+  const directUrl = extractFirstUrl(rawMusic);
+  if (directUrl) return directUrl;
+  const cleaned = rawMusic
+    .replace(/^song name\s*:\s*/i, "")
+    .replace(/\([^)]*\)/g, "")
+    .trim();
+  if (!cleaned) return "";
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(cleaned)}`;
+}
+
+let activeYtFrame = null;
+
+function clearYouTubeEmbed() {
+  if (activeYtFrame) {
+    activeYtFrame.remove();
+    activeYtFrame = null;
+  }
+}
+
+function mountYouTubeEmbed({ videoId, start = 0 }) {
+  clearYouTubeEmbed();
+  if (!videoId || !els.letterMusic) return;
+  const params = new URLSearchParams({
+    autoplay: "1",
+    rel: "0",
+    playsinline: "1",
+  });
+  if (start > 0) params.set("start", String(start));
+  const iframe = document.createElement("iframe");
+  iframe.className = "letter-music-embed";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.src = `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+  iframe.title = "Letter music player";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  iframe.allowFullscreen = true;
+  els.letterMusic.insertAdjacentElement("afterend", iframe);
+  activeYtFrame = iframe;
+}
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = {
@@ -69,6 +129,8 @@ const state = {
 };
 
 const ornamentElMap = new Map();
+let lastVisibleIds = new Set();
+let nextVisibleIds = new Set();
 let tree3d = null;
 
 const els = {
@@ -165,12 +227,13 @@ function parseLetterText(rawText) {
         bodyStart = i + 1;
         break;
       }
-      const match = line.match(/^(title|ornament|music)\s*:\s*(.*)$/i);
+      const match = line.match(/^(title|ornament|music[\s_-]?name|music[\s_-]?file|music[\s_-]?url|music|audio)\s*:\s*(.*)$/i);
       if (!match) {
         bodyStart = 0;
         break;
       }
-      headers[match[1].toLowerCase()] = match[2].trim();
+      const key = match[1].toLowerCase().replace(/[\s-]+/g, "_");
+      headers[key] = match[2].trim();
       bodyStart = i + 1;
     }
 
@@ -212,6 +275,9 @@ function parseLetterText(rawText) {
       date: dynamicDate,
       ornament: `./assets/ornaments/${ornamentFile}`,
       music: headers.music || "",
+      musicName: headers.music_name || "",
+      musicFile: headers.music_file || headers.audio || "",
+      musicUrl: headers.music_url || "",
       en,
       vi,
     };
@@ -246,6 +312,7 @@ function getFilteredLetters() {
       letter.from.toLowerCase().includes(q) ||
       letter.tag.toLowerCase().includes(q) ||
       letter.music.toLowerCase().includes(q) ||
+      (letter.musicName || "").toLowerCase().includes(q) ||
       letter.en.toLowerCase().includes(q) ||
       letter.vi.toLowerCase().includes(q)
     );
@@ -267,6 +334,8 @@ function renderStats() {
 function renderOrnaments() {
   els.ornamentLayer.innerHTML = "";
   ornamentElMap.clear();
+  lastVisibleIds.clear();
+  nextVisibleIds.clear();
   const total = state.letters.length;
   const size = total <= 3 ? "66px" : total <= 8 ? "58px" : "50px";
 
@@ -281,7 +350,11 @@ function renderOrnaments() {
     btn.style.setProperty("--sway-delay", `${-(index * 0.65)}s`);
     btn.setAttribute("aria-label", `Read ${letter.title} from ${letter.from}`);
 
-    if (!state.has3D) {
+    if (state.has3D) {
+      btn.style.left = "0px";
+      btn.style.top = "0px";
+      btn.classList.add("is-culled");
+    } else {
       const slot = FALLBACK_SLOTS[index % FALLBACK_SLOTS.length];
       btn.style.left = `${slot.x}%`;
       btn.style.top = `${slot.y}%`;
@@ -319,38 +392,83 @@ function renderOrnaments() {
 function apply3DProjection({ topper, ornaments }) {
   // Project the star topper using true perspective world units
   if (topper) {
-    const starSize = Math.max(38, Math.min(120, topper.pxPerUnit * 0.66));
-    els.treeTopper.style.left = `${topper.x.toFixed(1)}px`;
-    els.treeTopper.style.top = `${topper.y.toFixed(1)}px`;
-    els.treeTopper.style.width = `${starSize.toFixed(1)}px`;
-    els.treeTopper.style.height = `${starSize.toFixed(1)}px`;
+    const starSize = Math.max(38, Math.min(128, topper.pxPerUnit * 0.66)).toFixed(1);
+    els.treeTopper.style.left = "0px";
+    els.treeTopper.style.top = "0px";
+    els.treeTopper.style.transform = `translate3d(${topper.x.toFixed(1)}px, ${topper.y.toFixed(1)}px, 0) translate(-50%, -56%)`;
+    if (els.treeTopper._lastSize !== starSize) {
+      els.treeTopper.style.width = `${starSize}px`;
+      els.treeTopper.style.height = `${starSize}px`;
+      els.treeTopper._lastSize = starSize;
+    }
   }
 
-  for (const o of ornaments) {
+  // Only update DOM nodes for front-facing visible ornaments; cull everything behind
+  nextVisibleIds.clear();
+
+  for (let i = 0; i < ornaments.length; i += 1) {
+    const o = ornaments[i];
     const el = ornamentElMap.get(o.id);
     if (!el) continue;
 
-    el.style.left = `${o.x.toFixed(1)}px`;
-    el.style.top = `${o.y.toFixed(1)}px`;
+    nextVisibleIds.add(o.id);
+    // Guarantee left/top are 0px even if ornaments were initially created before 3D finished loading
+    if (el._mode !== "3d") {
+      el.style.left = "0px";
+      el.style.top = "0px";
+      el._mode = "3d";
+    }
+    if (el.classList.contains("is-culled")) {
+      el.classList.remove("is-culled");
+    }
 
-    // True perspective size matching the 3D tree scale (consistent across zoom & rotation)
+    // GPU-composited transform instead of layout-triggering left/top updates
+    el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+
+    // True perspective size matching the 3D tree scale (write only when changed noticeably)
     const worldSize = 0.46;
-    const px = Math.max(24, Math.min(72, o.pxPerUnit * worldSize));
-    el.style.setProperty("--size", `${px.toFixed(1)}px`);
-    el.style.setProperty("--depth-scale", "1");
+    const px = Math.max(24, Math.min(72, o.pxPerUnit * worldSize)).toFixed(1);
+    if (el._lastSize !== px) {
+      el.style.setProperty("--size", `${px}px`);
+      el._lastSize = px;
+    }
 
-    // Cleanly occlude ornaments that rotate behind the tree silhouette
-    const isBack = o.facing < -0.08;
-    const opacity = o.facing >= 0.05
-      ? 1
-      : o.facing <= -0.25
-        ? 0
-        : (o.facing + 0.25) / 0.3;
+    // Soft fade near the silhouette edge before full backface culling
+    const isBack = o.facing < -0.05;
+    const opacity = o.facing >= 0.06
+      ? "1"
+      : o.facing <= -0.18
+        ? "0"
+        : ((o.facing + 0.18) / 0.24).toFixed(2);
 
-    el.style.setProperty("--depth-opacity", opacity.toFixed(3));
-    el.style.zIndex = String(Math.round(100 + o.facing * 80));
-    el.classList.toggle("is-back", isBack);
+    if (el._lastOpacity !== opacity) {
+      el.style.setProperty("--depth-opacity", opacity);
+      el._lastOpacity = opacity;
+    }
+
+    const z = String(Math.round(100 + o.facing * 80));
+    if (el._lastZ !== z) {
+      el.style.zIndex = z;
+      el._lastZ = z;
+    }
+
+    if (el._lastBack !== isBack) {
+      el.classList.toggle("is-back", isBack);
+      el._lastBack = isBack;
+    }
   }
+
+  // Hide ornaments that rotated behind the tree or left the screen
+  for (const prevId of lastVisibleIds) {
+    if (!nextVisibleIds.has(prevId)) {
+      const el = ornamentElMap.get(prevId);
+      if (el) el.classList.add("is-culled");
+    }
+  }
+
+  const tmp = lastVisibleIds;
+  lastVisibleIds = nextVisibleIds;
+  nextVisibleIds = tmp;
 }
 
 function renderDashboardCards() {
@@ -398,7 +516,8 @@ function renderDashboardCards() {
     card.querySelector(".letter-card__title").textContent = letter.title;
     card.querySelector(".letter-card__from").textContent = `${letter.from} · ${letter.date}`;
     card.querySelector(".letter-card__excerpt").textContent = excerpt;
-    card.querySelector(".letter-card__music").textContent = letter.music ? `♪ ${letter.music}` : "";
+    const cardMusic = letter.musicName || letter.music;
+    card.querySelector(".letter-card__music").textContent = cardMusic ? `♪ ${cardMusic}` : "";
 
     card.addEventListener("click", () => openLetter(letter.index));
     els.cardsGrid.appendChild(card);
@@ -700,9 +819,21 @@ function openLetter(index) {
   els.letterTitle.textContent = letter.title;
   els.letterFrom.textContent = letter.from;
   els.letterDate.textContent = letter.date;
-  if (letter.music) {
+  const displayMusic = letter.musicName || letter.music;
+  if (displayMusic) {
     els.letterMusic.hidden = false;
-    els.letterMusicName.textContent = letter.music;
+    const link = buildMusicFallbackLink(letter.musicName || letter.music);
+    if (link) {
+      const a = document.createElement("a");
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "letter-music-link";
+      a.textContent = displayMusic;
+      els.letterMusicName.replaceChildren(a);
+    } else {
+      els.letterMusicName.textContent = displayMusic;
+    }
   } else {
     els.letterMusic.hidden = true;
     els.letterMusicName.textContent = "";
@@ -715,9 +846,14 @@ function openLetter(index) {
   els.btnPrevLetter.disabled = index <= 0;
   els.btnNextLetter.disabled = index >= state.letters.length - 1;
 
-  if (!els.dialog.open) {
+  const wasOpen = els.dialog.open;
+  if (!wasOpen) {
+    wasBgPlayingBeforeLetter = !els.audio.paused && activeTrackUrl === DEFAULT_BG_MUSIC;
     els.dialog.showModal();
   }
+
+  // Auto-play AFTER dialog is open so browsers allow iframe & audio playback
+  playLetterMusic(letter);
 
   renderStats();
   syncReadMarkers();
@@ -768,22 +904,119 @@ function syncReadMarkers() {
   });
 }
 
+let activeTrackUrl = DEFAULT_BG_MUSIC;
+let wasBgPlayingBeforeLetter = false;
+
+function setMusicButtonState(playing) {
+  els.btnMusic.classList.toggle("is-playing", playing);
+  els.btnMusic.setAttribute("aria-pressed", String(playing));
+}
+
+function sanitizeAudioSource(raw) {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return /\.(mp3|m4a|ogg|wav|aac|webm)(\?.*)?$/i.test(trimmed) ? trimmed : "";
+  }
+  // Allow relative paths inside the site (e.g. ./assets/music/song.mp3 or music/song.mp3)
+  // while blocking path traversal ("..") and non-audio extensions.
+  const normalized = trimmed.replace(/\\/g, "/");
+  if (normalized.includes("..") || !/\.(mp3|m4a|ogg|wav|aac|webm)$/i.test(normalized)) {
+    return "";
+  }
+  const relPath = (normalized.startsWith("./") || normalized.includes("/"))
+    ? (normalized.startsWith("./") ? normalized : `./${normalized.replace(/^\/+/, "")}`)
+    : `./assets/music/${normalized}`;
+  return encodeURI(relPath);
+}
+
+function resolveLetterAudio(letter) {
+  if (!letter) return "";
+  // Prefer explicit Audio / Music_file / Music_url headers from letter.txt
+  const explicit = sanitizeAudioSource(letter.musicUrl || letter.musicFile);
+  if (explicit) return explicit;
+
+  const rawMusic = (letter.music || "").trim();
+  if (!rawMusic) return "";
+
+  // Check if the Music: line itself contains a direct audio URL or local audio file path
+  const urlMatch = rawMusic.match(/https?:\/\/[^\s)]+\.(?:mp3|m4a|ogg|wav|aac|webm)(?:\?[^\s)]*)?/i);
+  if (urlMatch) return urlMatch[0];
+
+  const pathMatch = rawMusic.match(/(?:\.\/)?[\w./-]+\.(?:mp3|m4a|ogg|wav|aac|webm)\b/i);
+  if (pathMatch) return sanitizeAudioSource(pathMatch[0]);
+
+  return "";
+}
+
+function switchAndPlayAudio(url) {
+  if (!url) return;
+  const isSame = activeTrackUrl === url;
+  if (!isSame) {
+    activeTrackUrl = url;
+    els.audio.src = url;
+    els.audio.load();
+  } else {
+    try {
+      els.audio.currentTime = 0;
+    } catch {
+      // Ignore if metadata isn't ready yet
+    }
+  }
+  const playPromise = els.audio.play();
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise
+      .then(() => setMusicButtonState(true))
+      .catch((err) => {
+        console.warn("Audio autoplay blocked or failed:", url, err);
+        setMusicButtonState(false);
+      });
+  }
+}
+
+function playLetterMusic(letter) {
+  clearYouTubeEmbed();
+  const ytSource = [letter?.musicUrl, letter?.musicFile, letter?.music].filter(Boolean).join(" ");
+  const ytInfo = extractYouTubeInfo(ytSource);
+  if (ytInfo) {
+    els.letterMusic.hidden = false;
+    els.audio.pause();
+    setMusicButtonState(false);
+    mountYouTubeEmbed(ytInfo);
+    return;
+  }
+  const track = resolveLetterAudio(letter);
+  if (!track) return;
+  switchAndPlayAudio(track);
+}
+
+function restoreDefaultMusic() {
+  clearYouTubeEmbed();
+  if (activeTrackUrl === DEFAULT_BG_MUSIC) return;
+  activeTrackUrl = DEFAULT_BG_MUSIC;
+  els.audio.src = DEFAULT_BG_MUSIC;
+  els.audio.load();
+  if (wasBgPlayingBeforeLetter) {
+    els.audio
+      .play()
+      .then(() => setMusicButtonState(true))
+      .catch(() => setMusicButtonState(false));
+  } else {
+    els.audio.pause();
+    setMusicButtonState(false);
+  }
+  wasBgPlayingBeforeLetter = false;
+}
+
 function toggleMusic() {
   if (els.audio.paused) {
     els.audio
       .play()
-      .then(() => {
-        els.btnMusic.classList.add("is-playing");
-        els.btnMusic.setAttribute("aria-pressed", "true");
-      })
-      .catch(() => {
-        els.btnMusic.classList.remove("is-playing");
-        els.btnMusic.setAttribute("aria-pressed", "false");
-      });
+      .then(() => setMusicButtonState(true))
+      .catch(() => setMusicButtonState(false));
   } else {
     els.audio.pause();
-    els.btnMusic.classList.remove("is-playing");
-    els.btnMusic.setAttribute("aria-pressed", "false");
+    setMusicButtonState(false);
   }
 }
 
@@ -1013,6 +1246,14 @@ async function init3DTree() {
     els.treeFallbackImg.hidden = true;
     els.btnAutoSpin.classList.toggle("is-active", tree3d.getAutoSpin());
     els.btnAutoSpin.setAttribute("aria-pressed", String(tree3d.getAutoSpin()));
+    for (const el of ornamentElMap.values()) {
+      el.style.left = "0px";
+      el.style.top = "0px";
+      el._mode = "3d";
+      el.classList.add("is-culled");
+    }
+    lastVisibleIds.clear();
+    nextVisibleIds.clear();
     if (state.letters.length > 0) {
       tree3d.setOrnaments(state.letters);
     }
@@ -1062,6 +1303,15 @@ function bindEvents() {
   });
   els.btnMusic.addEventListener("click", toggleMusic);
 
+  els.audio.addEventListener("error", () => {
+    console.warn("Audio failed to load:", activeTrackUrl);
+    if (activeTrackUrl !== DEFAULT_BG_MUSIC) {
+      restoreDefaultMusic();
+    } else {
+      setMusicButtonState(false);
+    }
+  });
+  els.dialog.addEventListener("close", restoreDefaultMusic);
   els.btnCloseLetter.addEventListener("click", () => els.dialog.close());
   els.dialog.addEventListener("click", (e) => {
     if (e.target === els.dialog) els.dialog.close();

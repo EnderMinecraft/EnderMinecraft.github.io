@@ -1,6 +1,7 @@
 Title: Secret Santa note for Nguyễn Bảo Lan-11D3
 Ornament: ornament-shine-heart.webp
 Music: ĐỪNG YÊU THẰNG GIÀU, NÓ KHÔNG ĐẶT E LÊN HÀNG ĐẦU
+Music Name: ĐỪNG YÊU THẰNG GIÀU, NÓ KHÔNG ĐẶT E LÊN HÀNG ĐẦU
 
 [EN]
 Happy New Years
@@ -24,7 +25,8 @@ tui quý mấy bà lắm á. Chúc mấy bà giáng sinh vui vẻ nhen, yêu và
 
 Title: Secret Santa note for Nguyễn Đăng Minh Dũng 10D3
 Ornament: ornament-santa.webp
-Music: Disillusioned- Daniel Caesar ft. serpentwithfoot
+Music: ./assets/music/disillusioned-daniel-caesar-1m02s-1m32s.mp3
+Music Name: Disillusioned- Daniel Caesar ft. serpentwithfoot
 
 [EN]
 Chrismas is approaching, and with it comes the final week of the first term exam. Although there are difficulties, hardships, and challenges, through these words I would like to wish 10th grade students in general and everyone in Yen Vien High School to have a perfect and successful exam. As Daniel Caesar once said "Who cares where we end up, 'long as it's a place that's cool", I hope the moment you receive your exam points will be the most memorable memory of a wonderful high school time!
@@ -36,7 +38,8 @@ Giáng Sinh đang đến gần, cùng với đó là kì thi cuối học kì I.
 
 Title: Secret Santa note for Nguyen Duy Tuấn Minh d3k60
 Ornament: ornament-house.webp
-Music: Thế giới của anh-Dangrangto (phát hộ tớ cái đoạn tớ ".." phần Tiếng việt nhaaa,tớ cảm ơn nhiều💗)
+Music: ./assets/music/the-gioi-cua-anh-dangrangto-2m46s-3m16s.mp3
+Music Name: Thế giới của anh-Dangrangto (phát hộ tớ cái đoạn tớ ".." phần Tiếng việt nhaaa,tớ cảm ơn nhiều💗)
 
 [EN]
 It really is winter now. I hope you remember to take care of yourself and bundle up warmly, okay? I’d hate to see you get cold… I also hope you keep smiling MORE AND MOREE,bcause ur smile can warm my heart even in the middle of Hanoi's winter. ❤️‍🩹
@@ -49,7 +52,8 @@ Thật sự là đông đến rồi,mong ai đó nhớ giữ sức khoẻ nha,m�
 
 Title: Secret Santa note for Nguyễn Thanh Nga 11A7
 Ornament: ornament-stocking.webp
-Music: em không trách anh đâu-LyLy
+Music: ./assets/music/em-khong-trach-anh-dau-lyly-0m50s-1m20s.mp3
+Music Name: em không trách anh đâu-LyLy
 
 [EN]
 Wishing Nga fat fat to become even prettier, cuter, and more adorable every day, stay away from toxic relationships, have a wonderful school year, and make the most of every moment of her youth at Yen Vien. Hope you have an unforgettable and fulfilling youth!”
@@ -61,7 +65,8 @@ chúc nga bếu bếu ngày càng xinh đẹp cute đáng iu và tránh được
 
 Title: Secret Santa note for Thạch Quỳnh Si 11a7777
 Ornament: ornament-house.webp
-Music: chẳng giống giáng sinh
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m54s-1m22s.mp3
+Music Name: chẳng giống giáng sinh
 
 [EN]
 It's okay if you don't like Christmas. I wish Si a peaceful end of the year, good sleep, good food, and a more relaxed new year.
@@ -73,7 +78,8 @@ Không thích Noel cũng không sao. Chúc si có một cuối năm bình yên, 
 
 Title: Secret Santa note for Gửi học sinh toàn trường
 Ornament: ornament-envelope.webp
-Music: Magic Shop (BTS)
+Music: ./assets/music/magic-shop-bts-1m00s-1m30s.mp3
+Music Name: Magic Shop (BTS)
 
 [EN]
 
@@ -85,7 +91,8 @@ Music: Magic Shop (BTS)
 
 Title: Secret Santa note for Nguyễn Kim Minh Châu 10A3
 Ornament: ornament-shine-crystal-bunny.webp
-Music: Last Christmas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Last Christmas
 
 [EN]
 Christmas is coming soon! I wish you a peaceful and joyful Christmas, and I hope you achieve great results in your upcoming final exams. I'm really happy to have you as a friend.
@@ -97,7 +104,8 @@ Giáng sinh sắp đến rồi, chúc cậu có một mùa Giáng sinh thật an
 
 Title: Secret Santa note for Nguyễn Văn Gia Bảo - 10A2
 Ornament: ornament-shine-unicorn.webp
-Music: Those Eyes – New West
+Music: ./assets/music/those-eyes-new-west-0m47s-1m14s.mp3
+Music Name: Those Eyes – New West
 
 [EN]
 Merry Christmas! I hope you have a warm, peaceful Christmas filled with happiness and beautiful moments. May the days ahead be kind to you, may all your plans go smoothly, and may your hard work bring you the results you truly deserve. Most importantly, I wish you the very best in your upcoming exams. Stay calm, confident, and believe in yourself. I hope you achieve everything you have been working towards!
@@ -113,7 +121,8 @@ Mong cậu sẽ luôn giữ được nụ cười, sự nhiệt huyết và nh�
 
 Title: Secret Santa note for Nguyễn Trọng Nhật Anh - 11A7
 Ornament: ornament-santa.webp
-Music: Call Me Maybe – Carly Rae Jepsen
+Music: ./assets/music/call-me-maybe-carly-rae-jepsen-0m29s-0m59s.mp3
+Music Name: Call Me Maybe – Carly Rae Jepsen
 
 [EN]
 Wishing you lots of luck, good grades, and all the achievements you’ve always dreamed of.
@@ -137,7 +146,8 @@ vì thế , đừng ngại khó mà hãy thật cố gắng lên nhé ! tớ th�
 
 Title: Secret Santa note for Nguyễn Quỳnh Trang 11d3 (khá ngốc nghếck)
 Ornament: ornament-bell.webp
-Music: Bad - Wave to earth
+Music: ./assets/music/bad-wave-to-earth-0m55s-1m25s.mp3
+Music Name: Bad - Wave to earth
 
 [EN]
 I wish u will have a special christmas bc u have me by ur side, my lovely kitty~~~🌚 (t ớn da gà r nèk trang)
@@ -149,7 +159,8 @@ Chúc Trang bắt beat aka trang nqu 1 mìa giáng sinh thật đặc biẹt vì
 
 Title: Secret Santa note for Thạch Ngọc Quyên 10D1
 Ornament: ornament-shine-jewel-v2.webp
-Music: bài hát Maps của nhóm yeah yeah yeahs ( nếu phát xin hãy phát đoạn nhạc theo link em gửi ạ tại nhạc gốc k hay ạ ) link (https://vt.tiktok.com/ZSGqEsYpH/ )
+Music: ./assets/music/maps-tiktok-full.mp3
+Music Name: bài hát Maps của nhóm yeah yeah yeahs ( nếu phát xin hãy phát đoạn nhạc theo link em gửi ạ tại nhạc gốc k hay ạ ) link (https://vt.tiktok.com/ZSGqEsYpH/ )
 
 [EN]
 Wishing Ngoc Quyen class 10D1 a warm, happy and joyful Christmas
@@ -161,7 +172,8 @@ Chúc em Ngọc Quyên lớp 10D1 có một giáng sinh ấm áp , hạnh phúc 
 
 Title: Secret Santa note for Nguyễn Hải Yến - 11A6
 Ornament: ornament-shine-lucky-cat.webp
-Music: Nothin' on You - B.o.B feat Bruno Mars ( intro )
+Music: ./assets/music/nothin-on-you-bob-bruno-mars-0m00s-0m21s.mp3
+Music Name: Nothin' on You - B.o.B feat Bruno Mars ( intro )
 
 [EN]
 Wishing you a peaceful and joyful Christmas surrounded by your family and friends.
@@ -179,7 +191,8 @@ Hãy cố gắng , nỗ lực hết mình để cho tớ thấy được dáng v
 
 Title: Secret Santa note for Nông Thu An 11D3
 Ornament: ornament-shine-jewel-v2.webp
-Music: Lời hứa năm 18 - Jaysonlie
+Music: ./assets/music/loi-hua-nam-18-jaysonlei-0m40s-1m02s.mp3
+Music Name: Lời hứa năm 18 - Jaysonlie
 
 [EN]
 Merry Christmas! Wishing you a warm, peaceful Christmas filled with joy and happiness. May all the best things come your way, may all your wishes come true, and may you always stay positive and optimistic. Wishing you lots of love, happiness, and an unforgettable Christmas! 🎄❤️
@@ -191,7 +204,8 @@ Merry Christmas! Wishing you a warm, peaceful Christmas filled with joy and happ
 
 Title: Secret Santa note for 7 bạn thân nhất trong A9
 Ornament: ornament-envelope.webp
-Music: The First Snow-EXO
+Music: ./assets/music/the-first-snow-exo-0m45s-1m15s.mp3
+Music Name: The First Snow-EXO
 
 [EN]
 Wishing my love, Gia Linh Ha Anh Ngoc Ha Bich Hong To Uyen Linh Nga and Quang Duy, a very merry and happy Christmas—and good luck with your exams; hope you pass every subject with a score above 5!
@@ -227,7 +241,8 @@ ma dô ne chúc c đại nhiep giáng sinh vui vẻ
 
 Title: Secret Santa note for Nguyễn Phương Yến và Nguyễn Hữu Quang 10A6
 Ornament: ornament-penguin.webp
-Music: Love Options-Bestie
+Music: ./assets/music/love-options-bestie-0m45s-1m15s.mp3
+Music Name: Love Options-Bestie
 
 [EN]
 Wishing you two darlings a Merry Christmas and good luck with your exams! Just a gentle reminder, my birthday is after Christmas.
@@ -239,7 +254,8 @@ chúc 2 tục tưng giáng sinh vui vẻ thi tốt qua môn nha. Nhắc Nhẹ sa
 
 Title: Secret Santa note for secret 11A5
 Ornament: ornament-penguin.webp
-Music: All I Want for Christmas
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All I Want for Christmas
 
 [EN]
 Wishing you a very Merry Christmas!
@@ -251,7 +267,8 @@ Chúc A5-K60 hoàn thành tốt bài thi cuối kì 1🍀🍀🍀
 
 Title: Secret Santa note for Nguyễn Thu Giang - Tiếng Anh
 Ornament: ornament-snowflake.webp
-Music: Mistletoe – Justin Bieber
+Music: ./assets/music/mistletoe-justin-bieber-0m00s-0m30s.mp3
+Music Name: Mistletoe – Justin Bieber
 
 [EN]
 To start off Christmas Day, I would like to send my deepest thanks to you for always accompanying me throughout the past two school years. I wish you a warm, joyful, and happy Christmas filled with wonderful moments. I hope you always stay healthy, radiant, and free from any worries in life. May you always be loved and remembered for being as wonderful a person as Christmas Day itself.🫶🏾🫶🏾luv from ur most handsome and charismatic student, dont scold me if my score is under 10, luv u🩷
@@ -263,7 +280,8 @@ To start off Christmas Day, I would like to send my deepest thanks to you for al
 
 Title: Secret Santa note for Cô Giang dạy tiếng anh
 Ornament: ornament-shine-heart.webp
-Music: Jingle And Giggle (Prod. Jake Angel)
+Music: ./assets/music/christmas-is-coming-jake-angel-0m00s-0m30s.mp3
+Music Name: Jingle And Giggle (Prod. Jake Angel)
 
 [EN]
 Merry Christmas, Ms. Giang! I wish you always happy, always smiling, get married soon so I can attend your wedding, and get rich soon so you can buy a Fuji camera! I hope you always have good luck in your work, life, and love, never be heartbroken, and stay rich forever! :3333
@@ -275,7 +293,8 @@ Chúc bà Giang giáng sinh vui vẻ nha, chúc bà luôn vui vẻ , cười nhi
 
 Title: Secret Santa note for Nguyễn Minh Phương 11D3
 Ornament: ornament-shine-crystal-bunny.webp
-Music: chẳng giống giáng sinh - Lu,willistic,Nguyễn Thế Long
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m54s-1m22s.mp3
+Music Name: chẳng giống giáng sinh - Lu,willistic,Nguyễn Thế Long
 
 [EN]
 MERRY CHRISTMAS MIN PHƯNNNN
@@ -289,7 +308,8 @@ hi vọng min phưn sẽ có 1 giáng sinh ấm áp và an lành nha
 
 Title: Secret Santa note for Lê Minh Phương 11D3
 Ornament: ornament-shine-lucky-cat.webp
-Music: All i want for christmas is you - Mariah Carey
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All i want for christmas is you - Mariah Carey
 
 [EN]
 ✨️Merry Christmas! 🎄
@@ -303,7 +323,8 @@ Music: All i want for christmas is you - Mariah Carey
 
 Title: Secret Santa note for Nguyễn Thị Khánh Hoà lớp 10A4
 Ornament: ornament-penguin.webp
-Music: Santa Tell Me -Ariana Grande
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa Tell Me -Ariana Grande
 
 [EN]
 i wish you a peaceful christmas,and have good grades my dear monitor❤️
@@ -315,7 +336,8 @@ Chúc bạn có một giáng sinh an lành,điểm cao nhé lớp trưởng❤�
 
 Title: Secret Santa note for nguyễn ngọc mai loan lớp 11d4
 Ornament: ornament-shine-matryoshka.webp
-Music: mình thấy mình với loan giống nhau nên mình chọn bài "giáng sinh chẳng giống giáng sinh" của Lu nhée
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m54s-1m22s.mp3
+Music Name: mình thấy mình với loan giống nhau nên mình chọn bài "giáng sinh chẳng giống giáng sinh" của Lu nhée
 
 [EN]
 I wish Loan will have a shower of 9s and 10s in this final exam, and I wish Loan a Merry Christmas full of happiness, with all the things you always wish for, and have a puppy boyfriend just for yourself.
@@ -327,7 +349,8 @@ mình chúc loan sẽ có cơn mưa điểm 9 và 10 vào đợt thi cuối kì 
 
 Title: Secret Santa note for Lâm Quỳnh Trang 11A6
 Ornament: ornament-bell.webp
-Music: Sài Gòn Ơi -obito-
+Music: ./assets/music/sai-gon-oi-obito-0m45s-1m15s.mp3
+Music Name: Sài Gòn Ơi -obito-
 
 [EN]
 Merry Christmas to my former high school friends who are studying at Yen Vien High School, I always love you, please complete the final exam well to eat the year together! Lam Quynh Trang loves you 11G
@@ -339,7 +362,8 @@ Chúc Giáng Sinh An Lành Các Bạn cũ cấp 2 của mình đang học tại 
 
 Title: Secret Santa note for Nguyễn Ngọc Anh Thư - 11A7
 Ornament: ornament-shine-unicorn.webp
-Music: Xương rồng- dangrangto
+Music: ./assets/music/xuong-rong-dangrangto-1m00s-1m30s.mp3
+Music Name: Xương rồng- dangrangto
 
 [EN]
 Wishing the Chicken a happy Christmas, wish you a happy day to understand the lesson more to the point that you can teach me the lesson, wish you a lot of money to come out a little bit
@@ -351,7 +375,8 @@ Chúc gà 1 mùa giáng sinh tht vui vẻ chúc thư hc ngày càg hiểu bài h
 
 Title: Secret Santa note for Thạch Quỳnh Như-11A7
 Ornament: ornament-mittens.webp
-Music: Nhắn nhủ-Ronboogz
+Music: ./assets/music/nhan-nhu-ronboogz-0m50s-1m18s.mp3
+Music Name: Nhắn nhủ-Ronboogz
 
 [EN]
 Wishing Quynh Nhu a very merry and happy Christmas! May you grow even more beautiful and adorable. I hope you achieve everything you set your heart on and continue to excel in your studies. Lastly, I wish for you to soon find the perfect place—the one that suits you best and where you are cherished the most. Don’t forget that!
@@ -363,7 +388,8 @@ Chúc Quỳnh Như giáng sinh vui vẻ, hạnh phúc, ngày càng xinh hơn đ�
 
 Title: Secret Santa note for Nguyễn Đăng Minh - 10A4
 Ornament: ornament-shine-lucky-cat.webp
-Music: last christmas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: last christmas
 
 [EN]
 merry christmas
@@ -375,7 +401,8 @@ chúc bạn giáng sinh an lành ❄️
 
 Title: Secret Santa note for 11A1 - bạn nam đeo kính ngồi phía trong lớp học
 Ornament: ornament-reindeer.webp
-Music: intro (end of the world) - Ariana Grande
+Music: ./assets/music/intro-end-of-the-world-ariana-grande-1m02s-1m32s.mp3
+Music Name: intro (end of the world) - Ariana Grande
 
 [EN]
 Wish you a merry Christmas, achieve high scores, and I hope that whenever you come across something interesting, please, think of me.
@@ -387,7 +414,8 @@ Chúc cậu giáng sinh an lành, đạt được điểm cao và mong cậu m�
 
 Title: Secret Santa note for Nguyễn Thị Ngọc Anh - Toán
 Ornament: ornament-shine-teddy.webp
-Music: Mùa xuân nho nhỏ
+Music: ./assets/music/mua-xuan-nho-nho-0m45s-1m15s.mp3
+Music Name: Mùa xuân nho nhỏ
 
 [EN]
 vecto AB + vecto AC = one have a peaceful
@@ -400,7 +428,8 @@ véctơ AB + véctơ AC = 1 mùa giáng sinh an lành
 
 Title: Secret Santa note for Ng Thu Yen 11a1
 Ornament: ornament-snowman.webp
-Music: Last christmas - Emily Hall
+Music: ./assets/music/last-christmas-emily-hall-0m20s-0m50s.mp3
+Music Name: Last christmas - Emily Hall
 
 [EN]
 Merry Christmas! I hope peace comes to everyone, including myself.
@@ -413,7 +442,8 @@ Giáng sinh vui vẻ mong mọi điều bình an đến với mọi người và
 
 Title: Secret Santa note for bạn gái ngồi góc lớp đeo kính sáng màu lớp 11A1
 Ornament: ornament-shine-panda.webp
-Music: XO (If only you say yes) - ENHYPEN
+Music: ./assets/music/xo-only-if-you-say-yes-enhypen-0m50s-1m20s.mp3
+Music Name: XO (If only you say yes) - ENHYPEN
 
 [EN]
 wishing you a merry and happy Christmas, do keep an eye out for the little details that are about to appear in ur life
@@ -425,7 +455,8 @@ chúc cậu giáng sinh vui vẻ, hạnh phúc và hãy để ý những chi ti�
 
 Title: Secret Santa note for Nguyễn Ngọc Anh Thư lớp 11A7
 Ornament: ornament-shine-rocket.webp
-Music: bài một lời đồn của bệt band
+Music: ./assets/music/mot-loi-don-bet-band-1m04s-1m32s.mp3
+Music Name: bài một lời đồn của bệt band
 
 [EN]
 dear Anh Thu class 11A7, I wish you a very happy and warm Christmas, I hope you will always be happy when you are with the people you love and always achieve what you want.
@@ -437,7 +468,8 @@ gửi Anh Thư 11A7 chúc bạn có một giáng sinh thật vui vẻ và ấm �
 
 Title: Secret Santa note for Cô Âu Minh Diệp dạy toán
 Ornament: ornament-shine-pearl.webp
-Music: Santa Tell Me  – Ariana Grande
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa Tell Me  – Ariana Grande
 
 [EN]
 On the occasion of Christmas, I wish you good health, happiness, and joy. May you have a peaceful and warm Christmas surrounded by your family and loved ones. I hope you will always keep your passion for teaching, experience many wonderful moments in life, and have a New Year filled with luck and happiness. Merry Christmas, teacher! ❤️🎄
@@ -449,7 +481,8 @@ Nhân dịp Giáng sinh, em chúc cô luôn mạnh khỏe, vui vẻ và hạnh p
 
 Title: Secret Santa note for Nguyễn Thị Khánh Hòa - A4K61
 Ornament: ornament-snowman.webp
-Music: Period - iri
+Music: ./assets/music/period-iri-0m55s-1m25s.mp3
+Music Name: Period - iri
 
 [EN]
 All in this song. Don't open my gift on the tree, if you did, don't leave me alone.
@@ -485,7 +518,8 @@ Chúc thầy giáng sinh vui vẻ , gặp nhiều may mắn và những điều 
 
 Title: Secret Santa note for tập thể lớp 11D3
 Ornament: ornament-shine-nutcracker.webp
-Music: last christmas - Wham!
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: last christmas - Wham!
 
 [EN]
 
@@ -497,7 +531,8 @@ chúc 11D3 sẽ đạt được nhiều điểm cao trong kì thi học kì sắ
 
 Title: Secret Santa note for Vũ Hoàng Nhật Minh - 12A1
 Ornament: ornament-cocoa.webp
-Music: Love Me Not Song - Ravyn Lenae
+Music: ./assets/music/love-me-not-ravyn-lenae-0m40s-1m10s.mp3
+Music Name: Love Me Not Song - Ravyn Lenae
 
 [EN]
 Hi Minh, to be honest, I'm a little shy putting my feelings out here like this, but still, I hope this message finds you surrounded by all the good things Christmas brings. I wish you a peaceful holiday with your family and friends, and may you keep growing and thriving in your studies. No matter how challenging the journey ahead gets, always remember that behind you, I'm quietly watching over you and cheering you on. Be confident and go after what you want-I want to see that radiant side of you!
@@ -515,7 +550,8 @@ Ký tên - Người thầm thương cậu
 
 Title: Secret Santa note for Nguyễn Vũ Ngọc Hà 11D3
 Ornament: ornament-candy-cane.webp
-Music: Sao hạng A - Anh Trai Say Hi
+Music: ./assets/music/sao-hang-a-anh-trai-say-hi-2m12s-2m38s.mp3
+Music Name: Sao hạng A - Anh Trai Say Hi
 
 [EN]
 I like u, Ngha!
@@ -527,7 +563,8 @@ Hà ơi giáng sinh an lành nhé. Tớ thích cậu.
 
 Title: Secret Santa note for Trần Linh Tú - 12D1
 Ornament: ornament-shine-crystal-bear.webp
-Music: Until you - Shayne Ward
+Music: ./assets/music/until-you-shayne-ward-0m50s-1m20s.mp3
+Music Name: Until you - Shayne Ward
 
 [EN]
 
@@ -539,7 +576,8 @@ cậu là một người bạn rất đặc biệt với tớ. và tớ hy vọn
 
 Title: Secret Santa note for Phạm Thục Anh - 11D3 (làm ơn đừng lộ tên hay lớp ra, cảm ơn :>)
 Ornament: ornament-shine-teddy.webp
-Music: All I want for Christmas is you - Mariah Carey (cho thêm meme "it's time!" sau khi lời chúc kết thúc)
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All I want for Christmas is you - Mariah Carey (cho thêm meme "it's time!" sau khi lời chúc kết thúc)
 
 [EN]
 If you ever feel blue on Christmas, here's three things you should know: 
@@ -557,7 +595,8 @@ Thứ ba nhưng cũng không kém phần quan trọng - hãy tận hưởng tr�
 
 Title: Secret Santa note for Lê Tú Uyên - 12A1
 Ornament: ornament-stocking.webp
-Music: every breath you take - the police
+Music: ./assets/music/every-breath-you-take-the-police-0m49s-1m15s.mp3
+Music Name: every breath you take - the police
 
 [EN]
 
@@ -569,7 +608,8 @@ Giáng sinh vui vẻ nhé. hy vọng là cậu sẽ giữ gìn sức khoẻ, nh�
 
 Title: Secret Santa note for Nguyễn Yến Nhi lớp 11D5
 Ornament: ornament-red-bauble.webp
-Music: Santa tell me - Ariana Grande
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa tell me - Ariana Grande
 
 [EN]
 Another Christmas is here! I wish Nhi a warm and wonderful Christmas with family, relatives, and friends. I hope all the best things come to you. May you always be happy, peaceful, and lucky in life. I hope you make lots of beautiful memories this Christmas. And especially, don’t forget that there is someone who always wishes you happiness – that’s me! 🎄❤️
@@ -581,7 +621,8 @@ Một mùa Giáng sinh nữa lại về, chúc Nhi có một mùa Noel thật �
 
 Title: Secret Santa note for Vũ Hà Linh 10A2
 Ornament: ornament-shine-puppy.webp
-Music: Jingle Bell Rock - Bobby Helms
+Music: ./assets/music/jingle-bell-rock-bobby-helms-0m23s-0m53s.mp3
+Music Name: Jingle Bell Rock - Bobby Helms
 
 [EN]
 It’s getting colder and colder! This Christmas, I wish for my dear Ha Linh to stay warm and full of joy. I hope you do great on your final exams, get top-notch grades, and make plenty of wonderful memories Christmas—both with us and with everyone in Yen Vien!
@@ -593,7 +634,8 @@ Trời càng ngày càng lạnh rùii. Giáng sinh này chúc cho Hà Linh của
 
 Title: Secret Santa note for 11A1 - k60: bạn nam họ Nguyễn
 Ornament: ornament-gingerbread.webp
-Music: Sweet Dreams - Tomorrow x Together
+Music: ./assets/music/sweet-dreams-txt-1m03s-1m30s.mp3
+Music Name: Sweet Dreams - Tomorrow x Together
 
 [EN]
 christmas is coming, i hope u are always happy and lucky, achieve your goals. may the sun and the breeze cradle you into a peaceful sleep, rather than ever wearing down the person i love. and lastly—wishing you a truly peaceful Christmas! <3
@@ -605,7 +647,8 @@ Giáng sinh đến rồi, mong cậu luôn hạnh phúc, may mắn và đạt đ
 
 Title: Secret Santa note for Vũ Duy Khiêm , 11D7
 Ornament: ornament-shine-crystal-bear.webp
-Music: Earrings - Malcomm Todd
+Music: ./assets/music/earrings-malcolm-todd-0m45s-1m15s.mp3
+Music Name: Earrings - Malcomm Todd
 
 [EN]
 To you my love, ive been struck by the love god to fall in love with you, mag you be my side forever?
@@ -617,7 +660,8 @@ Khiêm ơi , tớ học lớp 11D7 , tớ đã thích cậu lâu rồi , cậu �
 
 Title: Secret Santa note for Ms Kim
 Ornament: ornament-stocking.webp
-Music: All I want for Christmas is you
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All I want for Christmas is you
 
 [EN]
 Merry Christmas to my favorite English teacher! Thank you for your patience, kindness, and for making every lesson so enjoyable. May your holidays be filled with warmth, laughter, and relaxation.
@@ -629,7 +673,8 @@ Chúc cô giáo tiếng Anh yêu quý của em một mùa Giáng sinh an lành! 
 
 Title: Secret Santa note for bạn nguyễn lê mai anh 12A
 Ornament: ornament-holly.webp
-Music: đợi
+Music: ./assets/music/doi-52hz-0m50s-1m20s.mp3
+Music Name: đợi
 
 [EN]
 
@@ -641,7 +686,8 @@ bạn mai anh ơi, chúc bạn 1 mùa giáng sinh vui vẻ, thật ra mình mế
 
 Title: Secret Santa note for Nguyễn Thảo Chi 11D7
 Ornament: ornament-shine-crystal-bunny.webp
-Music: Tớ Thích Cậu - Hansara
+Music: ./assets/music/to-thich-cau-han-sara-0m55s-1m25s.mp3
+Music Name: Tớ Thích Cậu - Hansara
 
 [EN]
 Merry Christmas, Thao Chi 11D7! To be honest, I’ve liked you for a long time; your adorable appearance always makes my heart flutter and stirs such deep feelings within me. I’d love for us to go out together this winter. Let’s meet up this Thursday evening. With affection, from your guy.
@@ -653,7 +699,8 @@ Merry christmas Thảo Chi nhé. Thật ra tớ thích cậu lâu rồi, nhìn v
 
 Title: Secret Santa note for trần nhật hạ 12A6
 Ornament: ornament-shine-panda.webp
-Music: để dành cho em
+Music: ./assets/music/de-danh-cho-em-dangrangto-1m41s-2m11s.mp3
+Music Name: để dành cho em
 
 [EN]
 
@@ -665,7 +712,8 @@ Giáng sinh vui vẻ nhé hạ
 
 Title: Secret Santa note for d3-k60
 Ornament: ornament-stocking.webp
-Music: Chẳng giống giáng sinh-(Willistic và datfitzx)
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m54s-1m22s.mp3
+Music Name: Chẳng giống giáng sinh-(Willistic và datfitzx)
 
 [EN]
 Hello, my beloved D3! Wishing all the dear members of 11D3 a peaceful Christmas and a wonderful start to the new year. May you all ace your exams—scoring nothing but 9s and 10s! Love you guys!
@@ -689,7 +737,8 @@ ngồi cùng lét mik thấy rất sợ hãi, hãy tránh xa minh ra Kl trĩ nh�
 
 Title: Secret Santa note for Lê Tiến Dũng - 10A8 - K61
 Ornament: ornament-house.webp
-Music: Chẳng giống giáng sinh - Lu, phát từ đoạn “Vòng tay ấm áp dịu dàng. Giọng ai nói yêu dịu êm. Không biết, anh có lắng nhé những lời em viết…”
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m27s-0m57s.mp3
+Music Name: Chẳng giống giáng sinh - Lu, phát từ đoạn “Vòng tay ấm áp dịu dàng. Giọng ai nói yêu dịu êm. Không biết, anh có lắng nhé những lời em viết…”
 
 [EN]
 Hi, Christmas is here! I hope you have a really warm and special Christmas, and most importantly, that you get great results in your exams this season. Remember to wear warm clothes whenever you go outside, and don't get sick, because someone would be worried about you. Remember to eat well and drink enough water. Merry Christmas!!
@@ -701,7 +750,8 @@ hi nhớ, giáng sinh đến đến rồi, chúc cậu có 1 mùa giáng sinh th
 
 Title: Secret Santa note for Nguyễn Thanh Hương - gvbm Sử - GVCN lớp 10A7
 Ornament: ornament-horse.webp
-Music: Christmas is coming
+Music: ./assets/music/christmas-is-coming-jake-angel-0m00s-0m30s.mp3
+Music Name: Christmas is coming
 
 [EN]
 A7 - K61 would like to send the warmest and sweetest Christmas wishes to our beloved Miss Hương! We wish you a peaceful and cozy Christmas filled with happiness and love. A7 - K61 loves you so much!!!!
@@ -713,7 +763,8 @@ A7 - K61 xin gửi những lời chúc đang yêu nhất đến sếp Hương c�
 
 Title: Secret Santa note for gửi đến tập thể A7 - K61
 Ornament: ornament-cocoa.webp
-Music: Thế giới của anh - Dangrangto. Phát từ đoạn “đông sang thật rồi, đeo chiếc khen lên bồi hồi…”
+Music: ./assets/music/the-gioi-cua-anh-dangrangto-2m46s-3m16s.mp3
+Music Name: Thế giới của anh - Dangrangto. Phát từ đoạn “đông sang thật rồi, đeo chiếc khen lên bồi hồi…”
 
 [EN]
 Your class monitor wishes all A7 - K61 members a very Merry Christmas together! I hope everyone gets through the exams smoothly and achieves the results they wish for. And lastly, I hope you all have someone special to love this Christmas =)))))
@@ -725,7 +776,8 @@ Lớp trưởng chúc các bạn A7 - K61 một giáng sinh vui vẻ cùng nhau 
 
 Title: Secret Santa note for Vũ Nguyễn Huyền Khánh - 10A7 - K61
 Ornament: ornament-shine-unicorn.webp
-Music: thế giới của anh - Dangrangto. Phát từ đoạn “Đông sang cuốn lấy bầu trời ngoài kia…”
+Music: ./assets/music/the-gioi-cua-anh-dangrangto-0m20s-0m50s.mp3
+Music Name: thế giới của anh - Dangrangto. Phát từ đoạn “Đông sang cuốn lấy bầu trời ngoài kia…”
 
 [EN]
 Merry Christmas, Khánh! I hope you have a wonderful Christmas. Remember to wear warm clothes whenever you go outside and drink enough water. The weather is quite cold these days, so be careful not to get sick. This Christmas, I wish you the best of luck and hope you achieve excellent results in your final exams!
@@ -737,7 +789,8 @@ Chúc Khánh giáng sinh vui vẻ, Khánh nhớ mặc áo ấm khi ra ngoài và
 
 Title: Secret Santa note for Phạm Bảo Hân 10A7
 Ornament: ornament-stocking.webp
-Music: Last Christmas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Last Christmas
 
 [EN]
 Wishing you a season full of light and laughter for you and your family. Merry Christmas!
@@ -749,7 +802,8 @@ Chúc bạn và gia đình một mùa Giáng sinh ngập tràn ánh sáng và ti
 
 Title: Secret Santa note for Nguyễn Huy Anh Phong
 Ornament: ornament-shine-pearl.webp
-Music: Tớ thích cậu - Han sara
+Music: ./assets/music/to-thich-cau-han-sara-0m55s-1m25s.mp3
+Music Name: Tớ thích cậu - Han sara
 
 [EN]
 hello
@@ -761,7 +815,8 @@ xin chào
 
 Title: Secret Santa note for Hiền Trang 11d6
 Ornament: ornament-bow.webp
-Music: ditto - newjeans
+Music: ./assets/music/ditto-newjeans-1m01s-1m31s.mp3
+Music Name: ditto - newjeans
 
 [EN]
 Trang, my dearest love, today the contractor scolded me. He said I had mixed the cement too thinly, making it all runny while building the house. But he doesn't know that I didn't add any extra water. It's just that while mixing the cement, I missed you so much that my tears wouldn't stop falling.
@@ -773,7 +828,8 @@ Trang mà tớ yêu nhất à, hôm nay tớ bị chủ thầu mắng, họ nói
 
 Title: Secret Santa note for Nguyễn Thùy Chi 11d1 (mong dc đọc vào buổi sáng ạ)
 Ornament: ornament-snowflake.webp
-Music: you're under arrest - ILLIT
+Music: ./assets/music/youre-under-arrest-illit-0m57s-1m25s.mp3
+Music Name: you're under arrest - ILLIT
 
 [EN]
 This morning, I took the elevator and saw a sign saying it could hold a maximum of 8 people at a time. There were already 7 people inside when the 8th person suddenly stepped in, triggering the overload alarm. Everyone started blaming each other, but little did they know that my heart was already carrying one more person: Nguyễn Thùy Chi 11d1
@@ -785,7 +841,8 @@ sáng đi thang máy, thấy thông báo tối đa 8 người 1 lần. trong tha
 
 Title: Secret Santa note for Nguyễn Ngọc Chi 11A3
 Ornament: ornament-shine-lucky-cat.webp
-Music: tớ thích cậu - han sara
+Music: ./assets/music/to-thich-cau-han-sara-0m55s-1m25s.mp3
+Music Name: tớ thích cậu - han sara
 
 [EN]
 Ngọc Chi, ever since 10th grade, I've secretly cherished you. I've liked you for so long, not just because you're adorable, but because I want to protect you. Would you open your heart to me?
@@ -809,7 +866,8 @@ Những lời muốn nói với Nguyễn Phương Mai 11d6 không nhiều, vì n
 
 Title: Secret Santa note for Nguyễn Duy Hải 11d4
 Ornament: ornament-shine-star.webp
-Music: magnetic - ILLIT
+Music: ./assets/music/magnetic-illit-0m59s-1m24s.mp3
+Music Name: magnetic - ILLIT
 
 [EN]
 Others may find you a little loud and energetic, but to me, that's what youth is all about. You're everything I aspire to be. Duy Hải, I like you!
@@ -821,7 +879,8 @@ người ngoài có thể thấy cậu hơi ồn ào và náo nhiệt, nhưng v�
 
 Title: Secret Santa note for Nguyễn Thị Ngọc Hà 11d3
 Ornament: ornament-shine-star.webp
-Music: angle bite - TXT
+Music: ./assets/music/angel-bite-txt-0m45s-1m15s.mp3
+Music Name: angle bite - TXT
 
 [EN]
 Ngọc Hà... my little baby... I can't stop crying... my baby...
@@ -835,7 +894,8 @@ ngọc hà ngoan nhất của chị, chị thương em lắm trong lòng chị e
 
 Title: Secret Santa note for Thạch Ngọc Quyên 10D1 k61
 Ornament: ornament-shine-dino.webp
-Music: ( https://vt.tiktok.com/ZSGG3fbmY/ ).  đây là link bài hát ạ cảm ơn clb tiếng anh đã giúp mình gửi lời chúc đến bạn ấy . chúc clb tiếng anh có một noel vui vẻ
+Music: ./assets/music/tiktok-request-67-full.mp3
+Music Name: ( https://vt.tiktok.com/ZSGG3fbmY/ ).  đây là link bài hát ạ cảm ơn clb tiếng anh đã giúp mình gửi lời chúc đến bạn ấy . chúc clb tiếng anh có một noel vui vẻ
 
 [EN]
 Wishing Ngoc Quyen (class 10D1, K61) a joyful and warm Christmas season filled with happiness—may you always keep a bright smile on your face. Wishing you a peaceful Christmas!
@@ -859,7 +919,8 @@ Con chúc cô giáng sinh vui vẻ,an lành và hạnh phúc bên gia đình.
 
 Title: Secret Santa note for Mã Thị Phương Thu lớp 11D6
 Ornament: ornament-shine-jewel-v2.webp
-Music: All I Want for Christmas Is You (Mariah Carey)
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All I Want for Christmas Is You (Mariah Carey)
 
 [EN]
 🎅 Wishing you a Merry Christmas filled with love, joy and happiness. May your days be bright, your heart be warm, and all your wishes come true. Have a wonderful Christmas and a happy New Year! ✨
@@ -871,7 +932,8 @@ Chúc bạn có một mùa Giáng sinh thật vui vẻ, ấm áp và hạnh phú
 
 Title: Secret Santa note for cô Dương Thị Thanh Ly-Hiệu Phó
 Ornament: ornament-santa.webp
-Music: All i want for christmas is you-Maria Carey
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All i want for christmas is you-Maria Carey
 
 [EN]
 Class 10A7 wishes you a peaceful and warm Christmas season. Please remember to dress warmly when you go out this winter so you don’t catch a cold. We hope you’ll stay with us throughout all three years of high school, creating many memorable moments together and continuing to inspire us. Class 10A7 sends you so much love—we’ll always adore you, Ms. Ly!
@@ -883,7 +945,8 @@ Lớp 10A7 chúc cô có một mùa giáng sinh an lành,ấm áp.Cô ra đườ
 
 Title: Secret Santa note for Trần Trà My -11D7
 Ornament: ornament-pinecone.webp
-Music: Santa Tell Me – Ariana Grande
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa Tell Me – Ariana Grande
 
 [EN]
 Tra My, I'm so impressed every time you MC for the school. Your voice is so beautiful and inspiring, I really admire you. Love you, bbi!
@@ -895,7 +958,8 @@ trà my ơi, tớ rất ấn tượng mỗi lần cậu làm mc cho trường. G
 
 Title: Secret Santa note for Thành Đạt(D2-k60)
 Ornament: ornament-shine-puppy.webp
-Music: Lời Hứa Năm 18 ( Jaysonlei )
+Music: ./assets/music/loi-hua-nam-18-jaysonlei-0m40s-1m02s.mp3
+Music Name: Lời Hứa Năm 18 ( Jaysonlei )
 
 [EN]
 Wishing Thanh Dat 11D2 beautiful, lovely, good at studying, cuter every day, Merry Christmas (I'm at a4), love you
@@ -907,7 +971,8 @@ Chúc Thành Đạt 11D2 xinh đẹp,đáng yêu,học giỏi,cute hơn mỗi ng
 
 Title: Secret Santa note for Thạch Đăng Quang 11a7
 Ornament: ornament-mittens.webp
-Music: Bâng khuâng piano - touliver
+Music: ./assets/music/bang-khuang-piano-touliver-0m30s-1m00s.mp3
+Music Name: Bâng khuâng piano - touliver
 
 [EN]
 Wishing you a Christmas full of joy, happiness, and lots of presents! 🎄🎁
@@ -927,7 +992,8 @@ Giáng sinh an lành nhe!
 
 Title: Secret Santa note for 10A1
 Ornament: ornament-shine-teddy.webp
-Music: Jingle bell
+Music: ./assets/music/jingle-bells-bing-crosby-0m15s-0m45s.mp3
+Music Name: Jingle bell
 
 [EN]
 Wishing you all  success in your exam! May good luck be in your favor and your preparation bring fantastic outcomes.
@@ -939,7 +1005,8 @@ Chúc các bạn có một kỳ thi thành công rực rỡ. Chúc bạn luôn �
 
 Title: Secret Santa note for Nguyễn Thị Hạnh - Hóa học
 Ornament: ornament-shine-teddy.webp
-Music: Santa Tell Me – Ariana Grande
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa Tell Me – Ariana Grande
 
 [EN]
 Wishing Ms. Nguyen Thi Hanh a cozy, low-key yet super joyful Christmas. Thanks for always making Chemistry hit different and keeping our energy up. Hope you get 10/10 health, endless good vibes, and a brand-new year that totally slays!
@@ -951,7 +1018,8 @@ Chúc cô Nguyễn Thị Hạnh Giáng sinh “cháy” hết mình nhưng vẫn
 
 Title: Secret Santa note for Nguyễn Vũ Quỳnh Anh - Ngữ Văn
 Ornament: ornament-blue-bauble.webp
-Music: Snowman – Sia
+Music: ./assets/music/snowman-sia-0m45s-1m15s.mp3
+Music Name: Snowman – Sia
 
 [EN]
 Wishing Ms. Nguyen Vu Quynh Anh a super healing, cozy Christmas as warm as a great story. Thanks for always making Literature hit so deep and matching our vibe. Hope you get 10/10 health, endless inspiration, and a new year full of plot twists in the best way!
@@ -963,7 +1031,8 @@ Chúc cô Nguyễn Vũ Quỳnh Anh mùa Giáng sinh “chữa lành” hết n�
 
 Title: Secret Santa note for Lê Bích Phượng 11D3
 Ornament: ornament-shine-koala.webp
-Music: Chờ chút - CongB
+Music: ./assets/music/cho-chut-congb-0m45s-1m15s.mp3
+Music Name: Chờ chút - CongB
 
 [EN]
 Hello, Merry Christmas! 🎄 Wishing you a warm Christmas, lots of happiness, good luck, and people who always care about you and make you smile. To me, you're such a lovely and positive person who brings happiness to those around you. I'm really glad I got to meet you. You deserve all the best things in life! 🎅🏻🩵
@@ -1000,7 +1069,8 @@ Gửi đến Dương những lời chúc tốt đẹp nhất nhân dịp Giáng 
 
 Title: Secret Santa note for Đàm Ngọc Diệp-10A3
 Ornament: ornament-house.webp
-Music: Snowman-Sia
+Music: ./assets/music/snowman-sia-0m45s-1m15s.mp3
+Music Name: Snowman-Sia
 
 [EN]
 To my bestie for Christmas!
@@ -1016,7 +1086,8 @@ Chúc người bạn tuyệt vời của tui một đêm Giáng sinh trọn vẹ
 
 Title: Secret Santa note for Gửi tới 6con bú chách lớp 10D7
 Ornament: ornament-shine-puppy.webp
-Music: Santa tell me (Ariana Grande)
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa tell me (Ariana Grande)
 
 [EN]
 
@@ -1028,7 +1099,8 @@ Chúc cho 6con bú chách chúng mình có một mùa giáng sinh an lành,và m
 
 Title: Secret Santa note for Nguyễn Phương Anh 8/11 12A1
 Ornament: ornament-shine-dragon-v2.webp
-Music: soft spot (keshi)
+Music: ./assets/music/soft-spot-keshi-0m45s-1m15s.mp3
+Music Name: soft spot (keshi)
 
 [EN]
 I wish you grew fast, soonly reached the height of 1,7m, got qualified for your dreamed university
@@ -1040,7 +1112,8 @@ Chúc cậu hay ăn chóng lớn, sớm cao 1m7, đỗ nguyện vọng 1
 
 Title: Secret Santa note for Đàm Ngọc Diệp 10a3
 Ornament: ornament-stocking.webp
-Music: All I Want for Christmas Is You
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All I Want for Christmas Is You
 
 [EN]
 🎄❤️ Merry Christmas, lovely Diep! 🎅🏻✨
@@ -1055,7 +1128,8 @@ Chúc Diep có một mùa Noel thật vui vẻ, ấm áp và ngập tràn hạnh
 
 Title: Secret Santa note for cô Thạch Thị Thu Huyến dạy toán
 Ornament: ornament-stocking.webp
-Music: nhạc gì giáng sinh là được chill chill ạ
+Music: ./assets/music/snowman-sia-0m45s-1m15s.mp3
+Music Name: nhạc gì giáng sinh là được chill chill ạ
 
 [EN]
 11D3 wishes Ms. Huyen a peaceful Christmas filled with love.
@@ -1085,7 +1159,8 @@ Chúc bạn có một mùa Giáng sinh thật ấm áp, bình yên và ngập tr
 
 Title: Secret Santa note for Nguyễn Anh Quân. Lớp 10A3
 Ornament: ornament-gift.webp
-Music: Sweet Child O' Mine (Guitar Solo)
+Music: ./assets/music/sweet-child-o-mine-guitar-solo-0m00s-0m30s.mp3
+Music Name: Sweet Child O' Mine (Guitar Solo)
 
 [EN]
 🇬🇧 Wishing you a peaceful and joyful Christmas filled with love, happiness, and beautiful moments. May the coming year bring you endless blessings and success! ❤️✨
@@ -1109,7 +1184,8 @@ Crab on the mic! Chúc mọi người thi tốt để đón giáng sinh vui vẻ
 
 Title: Secret Santa note for Nguyễn Thu Giang
 Ornament: ornament-house.webp
-Music: Chờ chút (CongB)
+Music: ./assets/music/cho-chut-congb-0m45s-1m15s.mp3
+Music Name: Chờ chút (CongB)
 
 [EN]
 I hope you find your other half soon, and I also hope you can help me level up my English:)))
@@ -1121,7 +1197,8 @@ Chúc cô sớm tìm được nửa kia của mình và giúp coan lên trình �
 
 Title: Secret Santa note for Nguyễn Thị Thái Loan beautiful/ English
 Ornament: ornament-horse.webp
-Music: Chiếc khăn gió ấm - sáng tác: Nguyễn Văn Chung, ai hát cũng hay
+Music: ./assets/music/chiec-khan-gio-am-khanh-phuong-0m50s-1m20s.mp3
+Music Name: Chiếc khăn gió ấm - sáng tác: Nguyễn Văn Chung, ai hát cũng hay
 
 [EN]
 On this warm Christmas Day, I want to send my biggest and most heartfelt wishes to the most wonderful woman in my life during these unforgettable high school years. May you always stay radiant, strong, and full of joy, so we can keep sharing in the happiness you bring to us every single day! <333333
@@ -1133,7 +1210,8 @@ Nhân ngày Noel đầy ấm áp, con có lời chúc đầy TO LỚN và tốt 
 
 Title: Secret Santa note for Đăng Khôi 11A3
 Ornament: ornament-envelope.webp
-Music: Hurt - Newjeans
+Music: ./assets/music/hurt-newjeans-0m45s-1m15s.mp3
+Music Name: Hurt - Newjeans
 
 [EN]
 Wishing you all the best, you handsome and bright boy—I love you! from đức hà with love
@@ -1145,7 +1223,8 @@ Chúc cậu đẹp trai và học giỏi, tớ yêu cậu, kính gửi!
 
 Title: Secret Santa note for Vũ Ngọc Mai A3-K61
 Ornament: ornament-gingerbread.webp
-Music: Last Christmas- Wham
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Last Christmas- Wham
 
 [EN]
 i hope u have a truly happy Christmas holiday, filled with wonderful memories with your loved ones.
@@ -1157,7 +1236,8 @@ chúc bbi ngọc mai giáng sinh vui vẻ, hạnh phúc, thủ khoa lần thi n�
 
 Title: Secret Santa note for Nguyễn Bảo Phước 10A2
 Ornament: ornament-holly.webp
-Music: chờ chút-CongB
+Music: ./assets/music/cho-chut-congb-0m45s-1m15s.mp3
+Music Name: chờ chút-CongB
 
 [EN]
 Breaking news: Santa said your gift is stuck in traffic, so he sent me—someone super cute—to be with you first. Merry Christmas, Bảo Phước!
@@ -1169,7 +1249,8 @@ Breaking news: Santa said your gift is stuck in traffic, so he sent me—someone
 
 Title: Secret Santa note for Cao Quang Thắng lớp 10a9
 Ornament: ornament-stocking.webp
-Music: Chờ chút- CongB
+Music: ./assets/music/cho-chut-congb-0m45s-1m15s.mp3
+Music Name: Chờ chút- CongB
 
 [EN]
 Wishing you the best of luck on your final exams so you can enjoy a truly wonderful Christmas! Even though you love teasing me, the time we’re hanging out has given me so many great memories and fun moments. Overall, I wish you a very Merry Christmas with your friends and family, and many new, exciting opportunities ahead in your studies!
@@ -1194,7 +1275,8 @@ Chúc toàn thể tập thể 10D4 K61 có một mùa Giáng sinh thật vui v�
 
 Title: Secret Santa note for Quỳnh Nga -10A5
 Ornament: ornament-cocoa.webp
-Music: Merry Chiristmas Mr.Lawrence- Sakamoto Ryuichi
+Music: ./assets/music/merry-christmas-mr-lawrence-ryuichi-sakamoto-0m30s-1m00s.mp3
+Music Name: Merry Chiristmas Mr.Lawrence- Sakamoto Ryuichi
 
 [EN]
 May this Christmas weave magical and unforgettable moments into your life. May you always be surrounded by the warmth of love and sincerity. May the sparkling Christmas lights illuminate the dreams you hold in your heart. May all the worries of the past year gently fade away like winter snowflakes. I hope life will be generous enough to bring you countless wonderful surprises. May each passing day become a colorful page in your diary of happiness. May you always preserve your passionate heart and free, optimistic soul. Thank you for being such a beautiful part of my journey through youth. May our friendship last forever, like the stars shining in the night sky. Wishing you a peaceful, radiant Christmas and a New Year filled with endless miracles! 🎁✨
@@ -1210,7 +1292,8 @@ Cảm ơn vì đã trở thành một mảnh ghép đẹp đẽ trong hành trì
 
 Title: Secret Santa note for Vương Khả Hào - 10A3
 Ornament: ornament-shine-star.webp
-Music: Last Chrismas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Last Chrismas
 
 [EN]
 
@@ -1234,7 +1317,8 @@ Rạng rỡ nụ cười tựa ánh sao!
 
 Title: Secret Santa note for Đừng yêu thằng giàu, nó không đặt em lên hàng đầu Chỉ anh dân lao động mới đủ thể lực đưa vào trong uỳnh uỵch uỳnh uỵch. Như đoàn tàu nặng bằng một em mẩy Như màn thầu đẩy vòng ba em nẩy Như đàn bầu, đập thủy điện nay xả toàn cầu.  Không làm màu, em mê anh bởi vì anh sâu ( sâu lắm ) Chắc bởi vì anh hiền, nên là đàn bà toàn tranh nhau Không ngủ được dừng lại, nên anh đã thức nhiều canh thâu Mong đêm nay em ru anh ngủ, anh thề không làm gì em đâu ga Ga lăng nhưng anh không dây với mấy nhỏ bợ đít 3 năm từ khi thiên thần nhỏ của anh bị lộ clip Bé nó mê anh to, bé nó chả phải lo về độ khít Hàng của anh chạy mượt như trong não đã gắn một bộ chip Nếu không vì Covid anh đã tít ở trên mặt trăng Anh đang băm chị Hằng cho hai chân chị giang thẳng căng Quay video lại rồi anh quăng thẳng xuống hạ giới Huynh đệ bốn phương trời chung tay làm quả lọ thật hăng Bật lưới bí mật ,rằng anh thuộc dòng dõi quý tộc Anh phải giả vờ khổ để anh biết ai có ý thật **Bình dân** mà giản dị nhưng gặp đầu gấu là anh xin tí mật Sống anh luôn phải có kỷ luật, hái lượm săn bắt cho ví chật Anh đéo biết tại sao bản thân tự dưng lại viết nhạc Phật bắt anh truyền đạt vì anh trải nhiều kiếp nạn Những gì đã nói ra là sâu thâm tâm anh đã quyết làm Khéo từ sau bài này chính thức anh mở cửa niết bàn  Đừng yêu thằng giàu, nó không đặt em lên hàng đầu Chỉ anh dân lao động mới đủ thể lực đưa vào trong uỳnh uỵch uỳnh uỵch. Như đoàn tàu nặng bằng một em mẩy Như màn thầu đẩy vòng ba em nẩy Như đàn bầu, đập thủy điện nay xả toàn cầu
 Ornament: ornament-reindeer.webp
-Music: phía sau 1 cô gái-Soobin
+Music: ./assets/music/phia-sau-mot-co-gai-soobin-1m00s-1m30s.mp3
+Music Name: phía sau 1 cô gái-Soobin
 
 [EN]
 i miss my ex so much
@@ -1246,7 +1330,8 @@ merry christmas
 
 Title: Secret Santa note for Gửi đến tập thể lớp 10A3-k61
 Ornament: ornament-shine-matryoshka.webp
-Music: Last Christmas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Last Christmas
 
 [EN]
 Although we haven’t spent much time studying and growing together, the time we’ve shared so far has brought me so much joy and many unforgettable memories. I’m really happy to be a part of this class, learning, chatting, laughing, and enjoying these beautiful school days with all of you.
@@ -1270,7 +1355,8 @@ Merry Christmas, 10A3!
 
 Title: Secret Santa note for Gửi 10A3
 Ornament: ornament-gingerbread.webp
-Music: Chẳng giống giáng sinh - Lu
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m54s-1m22s.mp3
+Music Name: Chẳng giống giáng sinh - Lu
 
 [EN]
 Helloo, my beloved 10A3! Thank you all for being by my side over the past four months—I truly cherish you guys so much. Even though we haven’t been on this journey for very long, we’ve already created so many wonderful memories together—from winning top prizes in competitions to those exhausting yet unforgettable days spent studying for exams. I believe we’ve proven that our class isn’t just about academics; we’re incredibly multi-talented, too—truly gifted in everything from the arts and music to so much more! Once again, thank you all, and here’s to 1,000 brilliant days ahead for us at Yen Vien High School! 💗💓✨🎄🎅⛄
@@ -1284,7 +1370,8 @@ Btw: Merry Christmas 🫰🫰
 
 Title: Secret Santa note for Ngọc Ánh, Quỳnh Nga, Kim Ngân xinh đẹp 10A5
 Ornament: ornament-shine-teddy.webp
-Music: Santa tell me - Ariana Grande
+Music: ./assets/music/santa-tell-me-ariana-grande-0m11s-0m32s.mp3
+Music Name: Santa tell me - Ariana Grande
 
 [EN]
 Wishing you a peaceful, warm, and joyful Christmas, and may you receive a surprise from someone you’ve been hoping to hear from. Love you so much
@@ -1296,7 +1383,8 @@ Chúc một giáng sinh an lành, ấm áp, vui vẻ và nhận được điều
 
 Title: Secret Santa note for Trần Phương Anh lớp 10A4
 Ornament: ornament-candy-cane.webp
-Music: baby justin bieber
+Music: ./assets/music/baby-justin-bieber-0m45s-1m15s.mp3
+Music Name: baby justin bieber
 
 [EN]
 can u be my lover
@@ -1308,7 +1396,8 @@ phương anh ơi mình thích cậu lắm, thích ngay từ lần gặp đầu t
 
 Title: Secret Santa note for Nguyễn quỳnh trang 11d3k60
 Ornament: ornament-shine-crystal-bear.webp
-Music: All i want for Christmas is you
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All i want for Christmas is you
 
 [EN]
 
@@ -1320,7 +1409,8 @@ Giáng sinh này chúc trang có một mùa giáng sinh an lành, ấm áp bên 
 
 Title: Secret Santa note for Đỗ Vũ Vân Anh -11D3
 Ornament: ornament-shine-crystal-bear.webp
-Music: Lời hứa năm 18 - Jaysonlei
+Music: ./assets/music/loi-hua-nam-18-jaysonlei-0m40s-1m02s.mp3
+Music Name: Lời hứa năm 18 - Jaysonlei
 
 [EN]
 Merry Christmast to my best friend . Looking back at this year, I am truly grateful for your kindness, support, and all the great moments we shared. Thanks for all the laughs, late-night talks, and unforgettable memories we made this year. Wishing you a cozy holiday season filled with peace, joy, and everything your heart desires. Love u forever
@@ -1332,7 +1422,8 @@ Chúc mừng Giáng sinh b thân của tôi . Nhìn lại một năm qua, tôi b
 
 Title: Secret Santa note for Trí Dũng 10D3
 Ornament: ornament-shine-crystal-bear.webp
-Music: "từ ngày em đến"- Da lab
+Music: ./assets/music/tu-ngay-em-den-dalab-0m45s-1m15s.mp3
+Music Name: "từ ngày em đến"- Da lab
 
 [EN]
 Wishing you a very merry and happy Christmas! I truly hope you’ll be a reliable companion by my side on all the paths we take. I also hope that we both manage to achieve our dreams, and that we continue to support and understand one another, always treating each other with genuine sincerity.
@@ -1384,7 +1475,8 @@ Với tôi, bạn là cả cuộc đời.
 
 Title: Secret Santa note for Thạch Đăng Quang
 Ornament: ornament-penguin.webp
-Music: người im lặng gặp người hay nói của hiếu thứ 2
+Music: ./assets/music/nguoi-im-lang-gap-nguoi-hay-noi-hieuthuhai-0m50s-1m20s.mp3
+Music Name: người im lặng gặp người hay nói của hiếu thứ 2
 
 [EN]
 Christmas is coming, and I wish you a warm and wonderful Christmas filled with happiness and good luck. I hope the last days of this year will be full of laughter and beautiful memories. Every time I see you, I somehow feel a little happier. I hope this winter brings you lots of warmth, joy, and lovely surprises. Merry Christmas!
@@ -1396,7 +1488,8 @@ Giáng sinh sắp đến rồi, tớ chúc cậu có một mùa Noel thật ấm
 
 Title: Secret Santa note for Nguyễn văn mạnh duy 11a7
 Ornament: ornament-shine-rocket.webp
-Music: tình đắng như ly cà phê  của Ngơ
+Music: ./assets/music/tinh-dang-nhu-ly-ca-phe-nan-ngo-0m45s-1m15s.mp3
+Music Name: tình đắng như ly cà phê  của Ngơ
 
 [EN]
 
@@ -1408,7 +1501,8 @@ Giáng sinh đến rồi, tớ mong cậu sẽ luôn hạnh phúc, cười thậ
 
 Title: Secret Santa note for Đỗ Đức Duy - GV toán
 Ornament: ornament-shine-teddy.webp
-Music: Christmas is coming
+Music: ./assets/music/christmas-is-coming-jake-angel-0m00s-0m30s.mp3
+Music Name: Christmas is coming
 
 [EN]
 A7 - K61 wishes Mr. Duy a warm and joyful Christmas! May you always wear a smile on your face, and most importantly, continue to accompany us throughout the rest of our journey together. Class 10A7 loves you so much, Mr. Duy!
@@ -1420,7 +1514,8 @@ A7 - K61 chúc thầy Duy có một mùa giáng sinh ấm áp, luôn nở nụ c
 
 Title: Secret Santa note for Ngô Khang 10A3K61
 Ornament: ornament-blue-bauble.webp
-Music: All I want for Christmas
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: All I want for Christmas
 
 [EN]
 Dear my Ngo Khang,
@@ -1435,7 +1530,8 @@ Mùa đông đến rồi, là mùa của kì thi, mùa của giáng sinh vừa l
 
 Title: Secret Santa note for Nguyễn Hải Vân-12d6
 Ornament: ornament-reindeer.webp
-Music: Dynamite-BTS
+Music: ./assets/music/dynamite-bts-0m40s-1m10s.mp3
+Music Name: Dynamite-BTS
 
 [EN]
 Dear Chi Sam, I know you’re an ARMY, so I hope the "seven deities" (BTS) pay you a visit. Stay confident and keep moving forward on your journey as an ARMY, my dear friend!
@@ -1447,7 +1543,8 @@ Chi Sâm thân mến tao biết mày là một Army nên là tao hy vọng  7 đ
 
 Title: Secret Santa note for Nguyễn Ngọc Diệp-11D7
 Ornament: ornament-shine-matryoshka.webp
-Music: merry christmas mr lawrence
+Music: ./assets/music/merry-christmas-mr-lawrence-ryuichi-sakamoto-0m30s-1m00s.mp3
+Music Name: merry christmas mr lawrence
 
 [EN]
 🎄 To Nguyễn Ngọc Diệp – the girl whose name feels like a gentle season!
@@ -1475,7 +1572,8 @@ Merry Christmas, Nguyễn Ngọc Diệp! Mong em luôn là phiên bản hạnh p
 
 Title: Secret Santa note for Nguyễn Thị Kim Oanh-12A6
 Ornament: ornament-shine-dragon-v2.webp
-Music: merry christmas mr lawrence
+Music: ./assets/music/merry-christmas-mr-lawrence-ryuichi-sakamoto-0m30s-1m00s.mp3
+Music Name: merry christmas mr lawrence
 
 [EN]
 ⛄️ To Kim Oanh!
@@ -1511,7 +1609,8 @@ Merry Christmas, chị Kim Oanh! Chúc chị không chỉ có một mùa Noel tu
 
 Title: Secret Santa note for phạm quỳnh nga 10a5 k61
 Ornament: ornament-shine-bunny.webp
-Music: last christmas - WHAM! đoạn "one bitten and twice shy..."
+Music: ./assets/music/last-christmas-wham-0m44s-1m10s.mp3
+Music Name: last christmas - WHAM! đoạn "one bitten and twice shy..."
 
 [EN]
 hello pham quynh nga, wish you have a lovely christmas day after getting through such ademanding round of final exam. And... don't forget to bake someting like cookies and brownies for the person who sent you this letter
@@ -1523,7 +1622,8 @@ xin chào phạm quỳnh nga, chúc nga có 1 giáng sinh thật là đáng yêu
 
 Title: Secret Santa note for Nguyễn Thành Chung - 10A3
 Ornament: ornament-shine-puppy.webp
-Music: Xương rồng-Dangrato
+Music: ./assets/music/xuong-rong-dangrangto-1m00s-1m30s.mp3
+Music Name: Xương rồng-Dangrato
 
 [EN]
 I wish you a peaceful Christmas, study better and better
@@ -1535,7 +1635,8 @@ Mình chúc bạn giáng sinh an lành,ngày càng học giỏi
 
 Title: Secret Santa note for Thiên Linh 11a7
 Ornament: ornament-shine-crystal-bunny.webp
-Music: Tay To của Mck
+Music: ./assets/music/tay-to-mck-phongkhin-1m00s-1m30s.mp3
+Music Name: Tay To của Mck
 
 [EN]
 I promise I will cherish you with all of my heart if we’re going to be a couple. Wishing you a happy Christmas filled with love, happiness and joys. Please smile more it’s making my day brighter.
@@ -1548,7 +1649,8 @@ Cậu không biết được tớ là ai đâu:)), tớ chỉ muốn cậu biế
 
 Title: Secret Santa note for 11D3
 Ornament: ornament-shine-jewel-v2.webp
-Music: ditto - newjeans ( intro- dạo đầu bài)
+Music: ./assets/music/ditto-newjeans-0m00s-0m25s.mp3
+Music Name: ditto - newjeans ( intro- dạo đầu bài)
 
 [EN]
 Everyone has done a fantastic job over the past year! I hope you will all be even more dynamic—both in your studies and in your fun activities—and reap many wonderful rewards in the coming academic year. Wishing you all a warm Christmas, filled with joy and love!
@@ -1560,7 +1662,8 @@ Cung hỷ Christmas, merry phát tài toàn bộ học sinh trường THPT Yên 
 
 Title: Secret Santa note for Tất cả học sinh lớp 10D4
 Ornament: ornament-red-bauble.webp
-Music: Ringker - Olew
+Music: ./assets/music/ringker-olew-0m00s-0m30s.mp3
+Music Name: Ringker - Olew
 
 [EN]
 Wishing our class a peaceful, warm, and joyful Christmas filled with happiness and beautiful moments. May every member stay healthy, happy, and achieve all the goals they have set for themselves. I hope we will continue to create wonderful memories together. Even when we face disagreements or difficulties, may we always know how to support, understand, and stand by one another. And hopefully, when we look back on our school years in the future, each of us will smile, knowing that we were once a part of such a wonderful class. Merry Christmas!
@@ -1584,7 +1687,8 @@ Merry christmas 🎁🎄 happy hạnh phúc
 
 Title: Secret Santa note for Đàm ngọc Diệp 10A3
 Ornament: ornament-shine-jewel-v2.webp
-Music: Bông hoa đẹp nhất.  Quân A.P
+Music: ./assets/music/bong-hoa-dep-nhat-quan-ap-1m00s-1m30s.mp3
+Music Name: Bông hoa đẹp nhất.  Quân A.P
 
 [EN]
 Wishing Đàm Ngọc Diệp a very merry Christmas!
@@ -1596,7 +1700,8 @@ Chúc Đàm Ngọc Diệp noel vv nha
 
 Title: Secret Santa note for Gửi 13 9
 Ornament: ornament-pinecone.webp
-Music: Mistletoe - Justin Bieber
+Music: ./assets/music/mistletoe-justin-bieber-0m00s-0m30s.mp3
+Music Name: Mistletoe - Justin Bieber
 
 [EN]
 Thank you for coming into my life, simply for showing up and putting up with all the trouble I've caused. I wish you the best for your exams and hope you get everything you wish for. If possible, I still hope we'll meet again someday. Have a warm Christmas!
@@ -1608,7 +1713,8 @@ Cảm ơn cậu đã đến, đơn giản là xuất hiện trong cuộc đời 
 
 Title: Secret Santa note for Lâm Thị Quyên lớp 11D6
 Ornament: ornament-shine-teddy.webp
-Music: Mistletoe - Justin Bieber
+Music: ./assets/music/mistletoe-justin-bieber-0m00s-0m30s.mp3
+Music Name: Mistletoe - Justin Bieber
 
 [EN]
 Wishing you a peaceful, warm, and joyful Christmas filled with happiness. May all the best things, good luck, and peace come your way. Merry Christmas! 🎄❤
@@ -1620,7 +1726,8 @@ Chúc bạn một mùa Giáng sinh an lành, ấm áp và tràn đầy hạnh ph
 
 Title: Secret Santa note for Nguyễn Ngọc Khánh Chi lớp 11D6
 Ornament: ornament-shine-matryoshka.webp
-Music: Snowman- Sia
+Music: ./assets/music/snowman-sia-0m45s-1m15s.mp3
+Music Name: Snowman- Sia
 
 [EN]
 Wishing you a peaceful and happy Christmas, filled with joy and good luck. Merry Christmas! 🎄❤️
@@ -1632,7 +1739,8 @@ Chúc bạn Giáng sinh an lành, hạnh phúc, luôn vui vẻ và gặp thật 
 
 Title: Secret Santa note for Nguyễn Hà Anh 10D6
 Ornament: ornament-shine-puppy.webp
-Music: Track 06 - Tyronee, VSTRA & Obito
+Music: ./assets/music/track-06-tyronee-vstra-obito-0m40s-1m10s.mp3
+Music Name: Track 06 - Tyronee, VSTRA & Obito
 
 [EN]
 Merry Christmas. Thank you for always being the safe space I can come back to without ever having to pretend, even in this big, rushed world. Wishing you a winter that is as warm, gentle, and deeply loved as the way you treat everyone around you.My beloved Hành
@@ -1644,7 +1752,8 @@ Giáng sinh an lành nhé. Cảm ơn cậu vì giữa thế giới rộng lớn 
 
 Title: Secret Santa note for ĐINH THU PHƯƠNG lớp 10A2
 Ornament: ornament-shine-crystal-bunny.webp
-Music: chẳng giống giáng sinh - Lu ft. Willistic & datfitzx (Official Visualizer) link đây cho dễ nhế ạa : https://youtu.be/7Bh8FOTNWAE?si=5uqPZ8ypZF-qCrpY
+Music: ./assets/music/chang-giong-giang-sinh-lu-0m54s-1m22s.mp3
+Music Name: chẳng giống giáng sinh - Lu ft. Willistic & datfitzx (Official Visualizer) link đây cho dễ nhế ạa : https://youtu.be/7Bh8FOTNWAE?si=5uqPZ8ypZF-qCrpY
 
 [EN]
 Wishing my lovely Phưn always stays happy, cheerful, and positive with all the grades you’re hoping for~ Merry chrismas bestie!! Manifesting a plus-one for you this Xmas!! Hope you get someone special by your side this Christmas, and if not, just come back to meee luv luv luvvv
@@ -1656,7 +1765,8 @@ Chúc bạn Phưn iu luôn hạnh phúc, vui vẻ, tích cực và điểm số 
 
 Title: Secret Santa note for Bùi Thanh Trúc 10A2
 Ornament: ornament-gift.webp
-Music: Đừng xa anh nhé - Kevindauroi, Harvey
+Music: ./assets/music/dung-xa-anh-nhe-kevindauroi-harvey-0m50s-1m20s.mp3
+Music Name: Đừng xa anh nhé - Kevindauroi, Harvey
 
 [EN]
 Merry Christmas to one of the greatest blessings in my life this past year. Thank you for listening to all my random thoughts and always showing up when I was at my lowest. May peace always wrap around you, today and in all the days to come. My beloved baby Truc.
@@ -1668,7 +1778,8 @@ Chúc mừng Giáng sinh đến một trong những điều tuyệt vời nhất
 
 Title: Secret Santa note for Hoàng Thiên An 10A1
 Ornament: ornament-mittens.webp
-Music: Cần gì nói iu - Wxrdie
+Music: ./assets/music/can-gi-noi-iu-wxrdie-0m45s-1m15s.mp3
+Music Name: Cần gì nói iu - Wxrdie
 
 [EN]
 This Christmas, I just wish for you to let yourself breathe. You’ve tried so hard, you are good enough, and you are strong enough. I hope the coming year is much gentler with you, taking away all the exhaustion and bringing back light, effortless smiles.
@@ -1680,7 +1791,8 @@ Giáng sinh năm nay, tớ chỉ muốn chúc cậu được thả lỏng một 
 
 Title: Secret Santa note for BÙI THANH TRÚC lớp 10A2
 Ornament: ornament-shine-dragon-v2.webp
-Music: Kevindauroi ft. Harvey - Đừng Xa Anh Nhé (prod. by datfitzx)
+Music: ./assets/music/dung-xa-anh-nhe-kevindauroi-harvey-0m50s-1m20s.mp3
+Music Name: Kevindauroi ft. Harvey - Đừng Xa Anh Nhé (prod. by datfitzx)
 
 [EN]
 Wishing my lovely Trúc endless happiness, joy, positivity, and even greater things ahead. Hope my pretty Loopy has someone special to keep you warm this winter and beyond—and if not, come have coffee with us!
@@ -1692,7 +1804,8 @@ Chúc bạn Trúc đáng iu cụa tớ lunn hạnh phúc, vui vẻ, luôn đáng
 
 Title: Secret Santa note for Đỗ Phương Chi 11A1
 Ornament: ornament-holly.webp
-Music: Ringker - Olew
+Music: ./assets/music/ringker-olew-0m00s-0m30s.mp3
+Music Name: Ringker - Olew
 
 [EN]
 Merry Christmas! Thank you for growing up with me, always protecting me, listening to me, and being an irreplaceable part of my youth. No matter how busy life gets, I hope you always stay that gentle safe place and receive just as much love and peace as you’ve given me all these years. My beloved Chi Chi
@@ -1704,7 +1817,8 @@ Giáng sinh an lành nhé chị! Cảm ơn chị vì đã lớn lên cùng em, l
 
 Title: Secret Santa note for HOÀNG THIÊN AN lớp 10A1
 Ornament: ornament-shine-crystal-bunny.webp
-Music: E và A (nhạc giáng sinh mộng mơ) - Chơi Tới Già ft. Pate | MV Nhà làm ,  link đây tìm cho dễ nhé ậ: https://youtu.be/DuYpyVSBIeY?si=6fAKxp6qHfCcFgGq
+Music: ./assets/music/e-va-a-choi-toi-gia-pate-0m45s-1m15s.mp3
+Music Name: E và A (nhạc giáng sinh mộng mơ) - Chơi Tới Già ft. Pate | MV Nhà làm ,  link đây tìm cho dễ nhé ậ: https://youtu.be/DuYpyVSBIeY?si=6fAKxp6qHfCcFgGq
 
 [EN]
 Wishing my adorable little An endless happiness, positivity, and everything your heart desires. Even though you already have someone special keeping you warm, never forget that we are always right behind you, supporting you. Merry Christmas, my dear!
@@ -1717,6 +1831,7 @@ Chúc bạn An bé xíu cute đáng iu của tớ lun hạnh phúc, luôn tích 
 Title: Secret Santa note for Trần Công Hiếu 10A2
 Ornament: ornament-snowman.webp
 Music: Dáng xink có anh - KiNg Kim Ngân
+Music Name: Dáng xink có anh - KiNg Kim Ngân
 
 [EN]
 Merry Christmas! This winter is really cold, but just seeing you smile or exchanging a few texts makes it feel so much warmer. Wishing you a peaceful season full of joy... and if you don’t mind, let me save a little spot in your special days like this. My dear Hieu
@@ -1728,7 +1843,8 @@ Giáng sinh an lành nhé! Mùa đông năm nay lạnh thật, nhưng chỉ cầ
 
 Title: Secret Santa note for Đinh Thu Phương 10A2
 Ornament: ornament-penguin.webp
-Music: Song name: All I want for Christmas is you
+Music: ./assets/music/all-i-want-for-christmas-is-you-mariah-carey-1m26s-1m48s.mp3
+Music Name: Song name: All I want for Christmas is you
 
 [EN]
 Omg. Merry Christmas, dog!🎄 I wish you to have the perfect partner, study well and have money. Christmast is here, how close is your special person to arriving?
@@ -1740,7 +1856,8 @@ Ultr tui kĩu. Chúc mừng giáng sinh con cầy!🎄 Tui chúc bạn có ngư�
 
 Title: Secret Santa note for Phương Ngọc Diệp 10A1
 Ornament: ornament-envelope.webp
-Music: Song name: Last Christmas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Song name: Last Christmas
 
 [EN]
 Merry Christmas diep! Wish you have a happy christmas eve with a m9 boyfriend🎄
@@ -1752,7 +1869,8 @@ Chúc mừng giáng sinh dieppppp! Chúc diep có đêm noel vui vẻ cùng anh 
 
 Title: Secret Santa note for Nguyễn Hoàng Yến 10A1
 Ornament: ornament-envelope.webp
-Music: Jingle Bells
+Music: ./assets/music/jingle-bells-bing-crosby-0m15s-0m45s.mp3
+Music Name: Jingle Bells
 
 [EN]
 Merry Christmassss, Yến!🎄 Wish you have a happy christmas eve
@@ -1764,7 +1882,8 @@ Chúc mừng giáng sinhhhh Yến nha!🎄 Chúc Yến có đêm noel vui vẻ
 
 Title: Secret Santa note for Đinh Thu Phương 10A2
 Ornament: ornament-bow.webp
-Music: Song name: Last Christmas
+Music: ./assets/music/last-christmas-wham-0m17s-0m44s.mp3
+Music Name: Song name: Last Christmas
 
 [EN]
 Omg. Merry christmas, dog!🎄 I wish you to have a happy christmas eve, a perfect boyfriends and study well
@@ -1776,7 +1895,8 @@ Ultr tui kĩu. Chúc mừng giáng sinh con cầy!🎄 Tui chúc bạn có đêm
 
 Title: Secret Santa note for Bùi Thanh Trúc - 10a2
 Ornament: ornament-shine-heart.webp
-Music: i love you 3000
+Music: ./assets/music/i-love-you-3000-stephanie-poetri-0m45s-1m15s.mp3
+Music Name: i love you 3000
 
 [EN]
 Wishing T. Phuong a merry Christmas, a meaningful winter, and many sweet things to come! 🍬
@@ -1788,7 +1908,8 @@ chúc T.Phuong có giáng sinh vui vẻ , 1 mùa đông ý nghĩa và sắp tớ
 
 Title: Secret Santa note for Bùi Thanh Trúc - 10a2
 Ornament: ornament-shine-dino.webp
-Music: baby
+Music: ./assets/music/baby-justin-bieber-0m45s-1m15s.mp3
+Music Name: baby
 
 [EN]
 As the year draws to a close—marking exactly four years since we first met back in the seventh grade—I hope T. An has a winter that’s chilly but not bitingly cold, haha! Wishing you a wonderful first Christmas at YV with your new friends; may all sorts of sweet things come your way! 🍥

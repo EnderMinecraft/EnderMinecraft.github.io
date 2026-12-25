@@ -270,7 +270,7 @@ input {
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 0 18px rgba(255, 220, 120, 0.72));
-  will-change: left, top, width, height;
+  will-change: transform, width, height;
   z-index: 50;
 }
 
@@ -278,6 +278,7 @@ input {
   position: fixed;
   inset: 0;
   pointer-events: none;
+  contain: layout style;
 }
 
 .ornament-btn {
@@ -298,8 +299,13 @@ input {
   place-items: center;
   opacity: var(--depth-opacity, 1);
   transition: opacity 0.14s linear;
-  will-change: left, top, transform;
+  will-change: transform, opacity;
   -webkit-tap-highlight-color: transparent;
+}
+
+.ornament-btn.is-culled {
+  display: none !important;
+  pointer-events: none;
 }
 
 .ornament-btn.is-back {
@@ -1282,4 +1288,19 @@ input {
   white-space: nowrap;
   color: var(--gold);
   opacity: 0.85;
+}
+
+.letter-music-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.letter-music-embed {
+  display: block;
+  width: min(100%, 340px);
+  height: 80px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
 }
