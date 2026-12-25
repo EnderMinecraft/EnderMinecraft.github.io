@@ -69,7 +69,7 @@ input {
 }
 
 .app[data-view="dashboard"] .backdrop__img {
-  filter: saturate(0.86) brightness(0.46) blur(7px);
+  filter: saturate(0.88) brightness(0.52) blur(10px);
   transform: scale(1.06);
 }
 
@@ -452,17 +452,47 @@ input {
   z-index: 20;
   overflow-y: auto;
   padding: 84px max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  /* Semi-translucent dark-green Windows 11 Mica-like backplate */
+  background:
+    radial-gradient(120% 90% at 86% 12%, rgba(44, 96, 76, 0.28) 0%, transparent 56%),
+    radial-gradient(100% 80% at 10% 88%, rgba(16, 56, 44, 0.42) 0%, transparent 62%),
+    linear-gradient(160deg, rgba(10, 31, 25, 0.72) 0%, rgba(8, 25, 20, 0.78) 100%);
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
   opacity: 0;
+  transform: scale(1.015);
   pointer-events: none;
-  transition: opacity 0.3s var(--ease-morph);
+  transition:
+    opacity 0.52s var(--ease-morph),
+    backdrop-filter 0.52s var(--ease-morph),
+    -webkit-backdrop-filter 0.52s var(--ease-morph),
+    transform 0.52s var(--ease-morph);
+  will-change: opacity, backdrop-filter, transform;
+}
+
+/* Subtle fine Mica grain texture layered over the dark-green frosted surface */
+.dashboard-view::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 .app[data-view="dashboard"] .dashboard-view {
   opacity: 1;
+  transform: scale(1);
+  -webkit-backdrop-filter: blur(30px) saturate(1.38);
+  backdrop-filter: blur(30px) saturate(1.38);
   pointer-events: auto;
 }
 
 .dashboard-inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;

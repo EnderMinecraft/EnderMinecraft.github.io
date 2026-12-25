@@ -146,7 +146,6 @@ const els = {
   emptyText: document.getElementById("empty-text"),
   statTotal: document.getElementById("stat-total"),
   statRead: document.getElementById("stat-read"),
-  statSource: document.getElementById("stat-source"),
   searchInput: document.getElementById("search-input"),
   btnViewTree: document.getElementById("btn-view-tree"),
   btnViewDashboard: document.getElementById("btn-view-dashboard"),
@@ -324,7 +323,6 @@ function renderStats() {
   const readCount = state.letters.filter((l) => state.readIds.has(l.id)).length;
   els.statTotal.textContent = String(total);
   els.statRead.textContent = `${readCount} / ${total}`;
-  els.statSource.textContent = state.sourceLabel;
   els.treeMeta.textContent =
     total === 0
       ? "No letters loaded"
@@ -609,9 +607,11 @@ function transitionToView(nextView) {
   }
 }
 
+const MAX_MORPH_CLONES = 9;
+
 function morphTreeToDashboard() {
   state.isMorphing = true;
-  const fromMap = rectsMap(".ornament-btn");
+  const fromMap = rectsMap(".ornament-btn:not(.is-culled)");
 
   renderDashboardCards();
   state.view = "dashboard";
@@ -619,22 +619,24 @@ function morphTreeToDashboard() {
   updateViewButtons("dashboard");
 
   const cardEls = [...document.querySelectorAll(".letter-card")];
-  cardEls.forEach((el) => el.classList.add("is-morph-hidden"));
-  fromMap.forEach(({ el }) => el.classList.add("is-morph-hidden"));
-
   void els.cardsGrid.offsetHeight;
   const toMap = rectsMap(".letter-card");
 
   const animations = [];
-  const duration = 560;
+  const duration = 520;
   const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
 
   els.morphLayer.innerHTML = "";
   let i = 0;
-  toMap.forEach(({ rect: toRect }, id) => {
+  toMap.forEach(({ el: toEl, rect: toRect }, id) => {
+    if (i >= MAX_MORPH_CLONES) return;
     const fromEntry = fromMap.get(id);
     const letter = state.letters.find((l) => l.id === id);
     if (!fromEntry || !letter) return;
+
+    // Only hide the <=9 participating ornaments/cards; the rest simply fade with the view
+    toEl.classList.add("is-morph-hidden");
+    fromEntry.el.classList.add("is-morph-hidden");
 
     const fromRect = fromEntry.rect;
     const { clone, img, content } = createMorphClone(letter, fromRect, false);
@@ -716,22 +718,24 @@ function morphDashboardToTree() {
   updateViewButtons("tree");
 
   const ornamentEls = [...document.querySelectorAll(".ornament-btn")];
-  ornamentEls.forEach((el) => el.classList.add("is-morph-hidden"));
-  fromMap.forEach(({ el }) => el.classList.add("is-morph-hidden"));
-
   void els.ornamentLayer.offsetHeight;
-  const toMap = rectsMap(".ornament-btn");
+  const toMap = rectsMap(".ornament-btn:not(.is-culled)");
 
   const animations = [];
-  const duration = 500;
+  const duration = 480;
   const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
 
   els.morphLayer.innerHTML = "";
   let i = 0;
-  fromMap.forEach(({ rect: fromRect }, id) => {
+  fromMap.forEach(({ el: fromEl, rect: fromRect }, id) => {
+    if (i >= MAX_MORPH_CLONES) return;
     const toEntry = toMap.get(id);
     const letter = state.letters.find((l) => l.id === id);
     if (!toEntry || !letter) return;
+
+    // Only hide the <=9 participating cards/ornaments; the rest simply fade with the view
+    toEntry.el.classList.add("is-morph-hidden");
+    fromEl.classList.add("is-morph-hidden");
 
     const toRect = toEntry.rect;
     const { clone, img, content } = createMorphClone(letter, fromRect, true);
