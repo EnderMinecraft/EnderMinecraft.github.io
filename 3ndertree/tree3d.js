@@ -15,8 +15,8 @@ const TREE_APEX_Y = 4.62;
 const TREE_HEIGHT = TREE_APEX_Y - TREE_BASE_Y;
 const TREE_BASE_RADIUS = 1.98;
 
-const FOLIAGE_COUNT = 38000;
-const TRUNK_COUNT = 1800;
+const FOLIAGE_COUNT = 48000;
+const TRUNK_COUNT = 4800;
 const GARLAND_COUNT = 2200;
 const SPARKLE_COUNT = 260;
 
@@ -377,10 +377,10 @@ const FOLIAGE_VERT = /* glsl */ `
 
     // Gentle living sway near the outer rim
     vSparkle = aSparkle;
-    vAlpha = aSparkle > 0.5 ? (0.78 + 0.22 * tw) : 0.96;
+    vAlpha = aSparkle > 0.5 ? (0.85 + 0.15 * tw) : 1.0;
 
-    float baseSize = aSize * uPixelRatio * (190.0 / dist) * sparkleBoost;
-    gl_PointSize = clamp(baseSize, 1.6, 26.0);
+    float baseSize = aSize * uPixelRatio * (248.0 / dist) * sparkleBoost;
+    gl_PointSize = clamp(baseSize, 2.1, 32.0);
     gl_Position = projectionMatrix * mvPos;
   }
 `;
@@ -396,7 +396,7 @@ const FOLIAGE_FRAG = /* glsl */ `
     if (d > 0.5) discard;
 
     // Crisp stippled confetti/petal disc with very slight soft edge
-    float edge = 1.0 - smoothstep(0.28, 0.5, d);
+    float edge = 1.0 - smoothstep(0.34, 0.5, d);
     // Subtle specular core on sparkle dots
     float core = vSparkle > 0.5 ? (1.0 - smoothstep(0.0, 0.24, d)) * 0.55 : 0.0;
     vec3 col = vColor + vec3(core);
@@ -510,14 +510,17 @@ function generateFoliageData(preset) {
       z = Math.sin(angle) * r;
       y = yBottom + localY * tierH - droop + (rng() - 0.5) * 0.06;
 
-      // Strong underside shadow under each tier, bright upper surface
-      const underside = Math.max(0, Math.min(1, localY * 1.35 + (1 - radialBias) * 0.18));
-      const rimLift = Math.pow(radialBias, 1.5) * 0.25;
-      shade = 0.22 + 0.72 * underside + rimLift * (localY > 0.28 ? 1 : -0.2);
+      // High-contrast dark underside border under each tier vs bright pastel body
+      const isBottomBorder = localY < 0.2;
+      const underside = isBottomBorder
+        ? localY * 1.4
+        : Math.max(0, Math.min(1, 0.28 + (localY - 0.2) * 1.15));
+      const rimLift = Math.pow(radialBias, 1.4) * (isBottomBorder ? -0.28 : 0.26);
+      shade = 0.12 + 0.86 * underside + rimLift;
 
       // Map gradient smoothly across height with crisp per-tier color steps
       colorT = (y - TREE_BASE_Y) / TREE_HEIGHT;
-      ptSize = (0.105 + rng() * 0.13) * (1.06 - tierFrac * 0.22);
+      ptSize = (0.13 + rng() * 0.145) * (1.08 - tierFrac * 0.2);
       if (radialBias > 0.9 && localY > 0.45 && rng() < 0.04) isSparkle = 1;
     } else if (mode === "cloud") {
       // Puffy bulbous rounded cloud-like horizontal tiers ("Cloud layers" / Snow)
@@ -564,11 +567,11 @@ function generateFoliageData(preset) {
         z = Math.sin(angle) * r;
         y = yCenter + yOffset;
         const topness = (Math.sin(phi) + 1) * 0.5;
-        shade = 0.25 + 0.78 * Math.pow(topness, 0.85) * (0.65 + 0.35 * radialShell);
+        shade = 0.14 + 0.92 * Math.pow(topness, 1.1) * (0.68 + 0.32 * radialShell);
         colorT = 0.15 + 0.85 * topness;
       }
 
-      ptSize = 0.1 + rng() * 0.12;
+      ptSize = 0.125 + rng() * 0.14;
       if (shade > 0.82 && rng() < 0.045) isSparkle = 1;
     } else if (mode === "fluffy") {
       // Airy rounded cherry-blossom / sakura / lavender tiers with inner trunk peeking through
@@ -606,9 +609,9 @@ function generateFoliageData(preset) {
 
       const topness = (Math.sin(phi) + 1) * 0.5;
       // Deeper magenta/plum in the inner core, soft pastel on outer blossom tips
-      shade = 0.18 + 0.5 * topness + 0.42 * shell;
+      shade = 0.1 + 0.58 * Math.pow(topness, 1.15) + 0.38 * shell;
       colorT = 0.15 + 0.85 * Math.min(1, shell * 0.7 + topness * 0.3);
-      ptSize = 0.095 + rng() * 0.115;
+      ptSize = 0.12 + rng() * 0.135;
       if (shell > 0.82 && rng() < 0.04) isSparkle = 1;
     } else if (mode === "candy") {
       // Airy diagonal peppermint candy-cane spiral ribbons wrapping a cone
@@ -649,7 +652,7 @@ function generateFoliageData(preset) {
 
       // Bright outer ribbon face, subtly deeper inner particles
       shade = 0.36 + 0.72 * shell * (0.75 + 0.25 * (1 - Math.abs(Math.sin(t * Math.PI * 10))));
-      ptSize = 0.095 + rng() * 0.115;
+      ptSize = 0.12 + rng() * 0.135;
       if (isWhiteBand && rng() < 0.03) isSparkle = 1;
     } else if (mode === "helix") {
       // Sculptural thick helical aurora ribbons (cyan / aqua / periwinkle / violet)
@@ -674,8 +677,8 @@ function generateFoliageData(preset) {
       // Color flows across the 3 helical arms and subtly up the tree
       colorT = (arm / 3 + t * 0.55 + Math.cos(crossAngle) * 0.08) % 1;
       const outer = (Math.cos(crossAngle) + 1) * 0.5;
-      shade = 0.25 + 0.82 * Math.pow(outer, 0.72);
-      ptSize = 0.1 + rng() * 0.125;
+      shade = 0.14 + 0.92 * Math.pow(outer, 0.92);
+      ptSize = 0.125 + rng() * 0.14;
       if (outer > 0.78 && rng() < 0.045) isSparkle = 1;
     }
 
@@ -691,10 +694,10 @@ function generateFoliageData(preset) {
 
     // Blend underside / interior toward shadow tint for rich 3D depth
     const s = Math.max(0.14, Math.min(1.12, shade));
-    if (s < 0.75) {
-      tempColor.lerp(shadowTint, (0.75 - s) * 0.78);
+    if (s < 0.72) {
+      tempColor.lerp(shadowTint, Math.min(0.92, (0.72 - s) * 1.12));
     } else {
-      tempColor.lerp(whiteColor, (s - 0.75) * 0.32);
+      tempColor.lerp(whiteColor, Math.min(0.42, (s - 0.72) * 0.42));
     }
 
     // Tiny natural per-dot variance so it looks like handcrafted stipple art
@@ -726,12 +729,12 @@ function generateTrunkData() {
 
   for (let i = 0; i < TRUNK_COUNT; i += 1) {
     const t = rng();
-    const y = 0.04 + t * 0.95;
-    const baseR = 0.31 - t * 0.09;
+    const y = 0.02 + t * 1.05;
+    const baseR = 0.35 - t * 0.1;
     const angle = rng() * Math.PI * 2;
-    // Vertical bark ridges
-    const ridge = Math.sin(angle * 10 + t * 3.5) * 0.025;
-    const r = (baseR + ridge) * (0.72 + 0.28 * Math.sqrt(rng()));
+    // Vertical bark ridges packed tightly near outer surface
+    const ridge = Math.sin(angle * 10 + t * 3.5) * 0.028;
+    const r = (baseR + ridge) * (0.82 + 0.18 * Math.sqrt(rng()));
 
     positions[i * 3] = Math.cos(angle) * r;
     positions[i * 3 + 1] = y;
@@ -743,7 +746,7 @@ function generateTrunkData() {
     colors[i * 3] = tmp.r;
     colors[i * 3 + 1] = tmp.g;
     colors[i * 3 + 2] = tmp.b;
-    sizes[i] = 0.1 + rng() * 0.09;
+    sizes[i] = 0.14 + rng() * 0.11;
     phases[i] = rng() * Math.PI * 2;
     sparkles[i] = 0;
   }
@@ -924,6 +927,13 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     depthWrite: true,
     vertexColors: true,
   });
+
+  // Matte inner bark core tucked inside the dense particle trunk so the stem never looks hollow
+  const trunkCoreGeo = new THREE.CylinderGeometry(0.18, 0.29, 1.02, 16);
+  const trunkCoreMat = new THREE.MeshBasicMaterial({ color: 0x382012 });
+  const trunkCore = new THREE.Mesh(trunkCoreGeo, trunkCoreMat);
+  trunkCore.position.y = 0.52;
+  proceduralGroup.add(trunkCore);
 
   const trunkPoints = new THREE.Points(trunkGeo, foliageMat);
   proceduralGroup.add(trunkPoints);
@@ -1334,6 +1344,8 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
       ro.disconnect();
       foliageGeo.dispose();
       trunkGeo.dispose();
+      trunkCoreGeo.dispose();
+      trunkCoreMat.dispose();
       garlandGeo.dispose();
       foliageMat.dispose();
       garlandMat.dispose();
