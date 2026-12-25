@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>3nder’s tree</title>
+  <meta name="theme-color" content="#0B2522" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap&subset=latin,vietnamese"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app" id="app" data-view="tree">
+    <!-- Persistent hearth backdrop -->
+    <div class="backdrop" aria-hidden="true">
+      <img
+        class="backdrop__img"
+        src="./assets/backgrounds/hearth.webp"
+        alt=""
+        decoding="async"
+      />
+      <div class="backdrop__fire-glow"></div>
+      <div class="backdrop__vignette"></div>
+      <canvas class="snow-canvas" id="snow-canvas"></canvas>
+    </div>
+
+    <!-- Minimal top bar -->
+    <header class="topbar">
+      <div class="topbar__title">
+        <h1>3nder’s tree</h1>
+        <span class="topbar__meta" id="tree-meta">Loading letters…</span>
+      </div>
+
+      <div class="topbar__controls">
+        <div class="view-switch" role="tablist" aria-label="View mode">
+          <button
+            type="button"
+            class="view-switch__btn is-active"
+            id="btn-view-tree"
+            role="tab"
+            aria-selected="true"
+          >
+            Tree
+          </button>
+          <button
+            type="button"
+            class="view-switch__btn"
+            id="btn-view-dashboard"
+            role="tab"
+            aria-selected="false"
+          >
+            Dashboard
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-auto-spin"
+          aria-label="Toggle auto-rotate"
+          aria-pressed="true"
+          title="Auto-rotate tree"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+        </button>
+
+        <div class="style-picker" id="style-picker">
+          <button
+            type="button"
+            class="style-picker__btn"
+            id="btn-style-picker"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Choose tree style"
+          >
+            <img class="style-picker__thumb" id="style-picker-thumb" src="./assets/trees/rainbow-thumb.webp" alt="" />
+            <span class="style-picker__label" id="style-picker-label">Rainbow</span>
+            <svg class="style-picker__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="style-picker__menu" id="style-picker-menu" role="listbox" aria-label="Tree styles" hidden></div>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-music"
+          aria-label="Play background music"
+          aria-pressed="false"
+          title="Toggle piano music"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <audio id="bg-audio" loop preload="none" src="./assets/music/we-wish-you-a-merry-christmas-calm-piano-128k.mp3"></audio>
+
+    <!-- Primary 3D Rotatable Tree View -->
+    <main class="tree-view" id="tree-view" aria-label="Interactive 3D Christmas tree">
+      <div class="tree-stage" id="tree-stage">
+        <canvas class="tree-canvas" id="tree-canvas" aria-label="Drag to rotate 3D Christmas tree"></canvas>
+
+        <img
+          class="tree-fallback-img"
+          id="tree-fallback-img"
+          src="./assets/trees/rainbow-thumb.webp"
+          alt="Rainbow Christmas tree"
+          hidden
+          draggable="false"
+        />
+
+        <div class="projected-layer" id="projected-layer">
+          <img
+            class="tree-topper"
+            id="tree-topper"
+            src="./assets/toppers/topper-star.webp"
+            alt="Golden star topper"
+            draggable="false"
+          />
+          <div class="ornament-layer" id="ornament-layer" aria-label="Hanging letter ornaments"></div>
+        </div>
+      </div>
+
+      <div class="tree-footer">
+        <button type="button" class="primary-btn" id="btn-open-dashboard">
+          <span>Open letter dashboard</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+        <p class="tree-hint">Drag to rotate the 3D tree · Scroll to zoom · Click any ornament to read</p>
+      </div>
+    </main>
+
+    <!-- Dashboard View -->
+    <section class="dashboard-view" id="dashboard-view" aria-label="Letters dashboard" aria-hidden="true">
+      <div class="dashboard-inner">
+        <div class="dashboard-stats">
+          <div class="stat-pill">
+            <span class="stat-pill__label">Letters</span>
+            <strong class="stat-pill__value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill__label">Read</span>
+            <strong class="stat-pill__value" id="stat-read">0 / 0</strong>
+          </div>
+          <div class="stat-pill stat-pill--progress">
+            <span class="stat-pill__label">Source</span>
+            <strong class="stat-pill__value stat-pill__value--mono" id="stat-source">letter.txt</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter letters">
+            <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+            <button type="button" class="filter-chip" data-filter="unread">Unread</button>
+            <button type="button" class="filter-chip" data-filter="read">Read</button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="lang-switch" role="group" aria-label="Letter language">
+              <button type="button" class="lang-switch__btn is-active" data-lang="en">EN</button>
+              <button type="button" class="lang-switch__btn" data-lang="vi">VI</button>
+            </div>
+
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="search-input" placeholder="Search letters…" autocomplete="off" />
+            </label>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p id="empty-text">No matching letters found.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local file fallback notice -->
+    <div class="fallback-banner" id="fallback-banner" hidden>
+      <span>Couldn’t fetch <code>letter.txt</code> directly (often due to local <code>file://</code> mode).</span>
+      <label class="fallback-banner__btn">
+        Load .txt file
+        <input type="file" id="file-picker" accept=".txt,text/plain" hidden />
+      </label>
+    </div>
+
+    <!-- Shared-element FLIP morph layer -->
+    <div class="morph-layer" id="morph-layer" aria-hidden="true"></div>
+  </div>
+
+  <!-- Letter reader dialog -->
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <article class="letter-sheet">
+      <div class="letter-sheet__head">
+        <div class="letter-sheet__badge">
+          <img id="letter-ornament" src="" alt="" />
+        </div>
+        <div class="letter-sheet__meta">
+          <span class="letter-sheet__tag" id="letter-tag">Secret Santa</span>
+          <h2 id="letter-title">Title</h2>
+          <p class="letter-sheet__sub">
+            <span id="letter-from">Secret Santa</span>
+            <span aria-hidden="true">·</span>
+            <span id="letter-date"></span>
+          </p>
+          <p class="letter-sheet__music" id="letter-music" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span id="letter-music-name"></span>
+          </p>
+        </div>
+        <div class="lang-switch lang-switch--paper" role="group" aria-label="Switch letter language">
+          <button type="button" class="lang-switch__btn is-active" data-reader-lang="en">EN</button>
+          <button type="button" class="lang-switch__btn" data-reader-lang="vi">VI</button>
+        </div>
+        <button type="button" class="letter-close" id="btn-close-letter" aria-label="Close letter">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="letter-sheet__body" id="letter-body"></div>
+
+      <div class="letter-sheet__foot">
+        <button type="button" class="nav-btn" id="btn-prev-letter">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Previous
+        </button>
+        <span class="letter-counter" id="letter-counter">1 / 1</span>
+        <button type="button" class="nav-btn" id="btn-next-letter">
+          Next
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
