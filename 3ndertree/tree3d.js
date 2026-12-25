@@ -16,6 +16,7 @@ const TREE_HEIGHT = TREE_APEX_Y - TREE_BASE_Y;
 const TREE_BASE_RADIUS = 1.98;
 
 const FOLIAGE_COUNT = 48000;
+const FOLIAGE_MAX_COUNT = 100000;
 const TRUNK_COUNT = 4800;
 const GARLAND_COUNT = 2200;
 const SPARKLE_COUNT = 260;
@@ -35,6 +36,33 @@ function mulberry32(seed) {
 function hex(c) {
   return new THREE.Color(c);
 }
+
+function hexRaw(c) {
+  return new THREE.Color().setHex(c, THREE.LinearSRGBColorSpace);
+}
+
+// Seven distinct fir tiers from the sapphire reference screenshot
+// t = lower edge height / TREE_HEIGHT from canopy bottom
+// R = branch-tip radius / TREE_HEIGHT
+const FIR_TIERS = [
+  { t: 0.02, R: 0.43, branches: 18, heightFrac: 0.24 },
+  { t: 0.20, R: 0.34, branches: 16, heightFrac: 0.23 },
+  { t: 0.37, R: 0.28, branches: 15, heightFrac: 0.22 },
+  { t: 0.54, R: 0.20, branches: 14, heightFrac: 0.19 },
+  { t: 0.67, R: 0.14, branches: 13, heightFrac: 0.17 },
+  { t: 0.81, R: 0.08, branches: 11, heightFrac: 0.13 },
+  { t: 0.90, R: 0.055, branches: 10, heightFrac: 0.10 },
+];
+
+const FIR_PALETTE = {
+  deep: hexRaw(0x00112e),
+  shadow: hexRaw(0x1a4a80),
+  midDark: hexRaw(0x2f65a7),
+  main: hexRaw(0x3a72b9),
+  light: hexRaw(0x477fc8),
+  highlight: hexRaw(0x548bd6),
+  tips: hexRaw(0x669be6),
+};
 
 function sampleGradient(stops, t) {
   const clamped = Math.max(0, Math.min(1, t));
@@ -107,20 +135,18 @@ const STYLE_PRESETS = {
   },
   aurora: {
     mode: "helix",
-    turns: 5.2,
-    bandWidth: 0.44,
-    airiness: 0.22,
+    turns: 5.6,
     stops: [
-      hex(0x7c7ae6), // periwinkle violet
-      hex(0x5bb8e8), // bright sky blue
-      hex(0x4fd9c8), // glowing aqua/teal
-      hex(0x6ee8b8), // seafoam mint
-      hex(0x9a8cf0), // soft indigo-violet
-      hex(0x54d1db), // cyan
+      hex(0x9b82f0), // soft lavender-violet
+      hex(0x6ea0f5), // sky periwinkle
+      hex(0x4ed9e8), // glowing cyan-aqua
+      hex(0x69edb8), // seafoam mint
+      hex(0x5ad4e6), // bright aqua
+      hex(0xa88ef5), // pastel violet
     ],
-    shadowTint: hex(0x1f224f),
-    sparkleColor: 0xe3ffff,
-    garlandColor: 0xdff6ff,
+    shadowTint: hex(0x212363),
+    sparkleColor: 0xe8ffff,
+    garlandColor: 0xe6fbff,
   },
   sakura: {
     mode: "fluffy",
@@ -195,18 +221,19 @@ const STYLE_PRESETS = {
     garlandColor: 0xffde94,
   },
   nordic: {
-    mode: "evergreen",
-    tiers: 6,
+    mode: "helix",
+    turns: 5.6,
     stops: [
-      hex(0x3a6157),
-      hex(0x557e71),
-      hex(0x7ca092),
-      hex(0xb3cbc1),
-      hex(0xe4eeea),
+      hex(0xa088ed), // soft lavender
+      hex(0x78a8f2), // glacial blue
+      hex(0x56d8e3), // icy cyan
+      hex(0x7cebc3), // aurora mint
+      hex(0x66cde0), // nordic aqua
+      hex(0x9d90eb), // frost violet
     ],
-    shadowTint: hex(0x192b26),
-    sparkleColor: 0xfff5e0,
-    garlandColor: 0xffe2a8,
+    shadowTint: hex(0x1e255c),
+    sparkleColor: 0xf0fcff,
+    garlandColor: 0xe8f9ff,
   },
   retro: {
     mode: "evergreen",
@@ -248,6 +275,22 @@ const STYLE_PRESETS = {
     shadowTint: hex(0x8c7b70),
     sparkleColor: 0xfff8ea,
     garlandColor: 0xffdc96,
+  },
+  sapphire: {
+    mode: "fir",
+    particleCount: 100000,
+    stops: [
+      FIR_PALETTE.deep,
+      FIR_PALETTE.shadow,
+      FIR_PALETTE.midDark,
+      FIR_PALETTE.main,
+      FIR_PALETTE.light,
+      FIR_PALETTE.highlight,
+      FIR_PALETTE.tips,
+    ],
+    shadowTint: FIR_PALETTE.deep,
+    sparkleColor: 0xffffff,
+    garlandColor: 0xffdf99,
   },
   velvet: {
     mode: "evergreen",
@@ -336,10 +379,28 @@ function silhouetteRadiusAt(y, mode = "evergreen") {
     const puff = Math.sin(Math.pow(local, 0.85) * Math.PI);
     return baseCone * (0.76 + 0.28 * puff);
   }
+  if (mode === "fir") {
+    let maxR = 0.025 * TREE_HEIGHT;
+    for (let i = 0; i < FIR_TIERS.length; i += 1) {
+      const tier = FIR_TIERS[i];
+      const tTop = Math.min(1.0, tier.t + tier.heightFrac);
+      if (t >= tier.t - 0.02 && t <= tTop) {
+        const local = Math.max(0, Math.min(1, (t - tier.t) / Math.max(0.01, tTop - tier.t)));
+        const r = tier.R * TREE_HEIGHT * Math.pow(1 - local, 0.72);
+        if (r > maxR) maxR = r;
+      }
+    }
+    if (t > 0.90) {
+      const apexFrac = Math.min(1, (t - 0.90) / 0.10);
+      const rTip = Math.max(0.018, 0.055 * TREE_HEIGHT * (1 - apexFrac));
+      if (rTip > maxR) maxR = rTip;
+    }
+    return maxR;
+  }
   if (mode === "candy" || mode === "helix") {
-    const baseCone = TREE_BASE_RADIUS * (1 - t * 0.94) + 0.06;
-    const wave = Math.sin(t * Math.PI * 12) * 0.07 * (1 - t * 0.6);
-    return Math.max(0.08, baseCone + wave);
+    const baseCone = TREE_BASE_RADIUS * (1 - t * 0.96) + 0.03;
+    const wave = Math.sin(t * Math.PI * 12) * 0.06 * (1 - t * 0.75);
+    return Math.max(0.04, baseCone + wave);
   }
   // Evergreen tiered boughs
   const tiers = 7;
@@ -443,18 +504,168 @@ const GARLAND_FRAG = /* glsl */ `
 // PARTICLE GEOMETRY GENERATORS (One per silhouette family)
 // =============================================================================
 function generateFoliageData(preset) {
-  const rng = mulberry32(20261225);
-  const positions = new Float32Array(FOLIAGE_COUNT * 3);
-  const colors = new Float32Array(FOLIAGE_COUNT * 3);
-  const sizes = new Float32Array(FOLIAGE_COUNT);
-  const phases = new Float32Array(FOLIAGE_COUNT);
-  const sparkles = new Float32Array(FOLIAGE_COUNT);
-
   const mode = preset.mode || "evergreen";
+  const count = Math.min(FOLIAGE_MAX_COUNT, preset.particleCount || FOLIAGE_COUNT);
+  const rng = mulberry32(mode === "fir" ? 20261226 : 20261225);
+  const positions = new Float32Array(FOLIAGE_MAX_COUNT * 3);
+  const colors = new Float32Array(FOLIAGE_MAX_COUNT * 3);
+  const sizes = new Float32Array(FOLIAGE_MAX_COUNT);
+  const phases = new Float32Array(FOLIAGE_MAX_COUNT);
+  const sparkles = new Float32Array(FOLIAGE_MAX_COUNT);
   const stops = preset.stops || STYLE_PRESETS.rainbow.stops;
   const shadowTint = preset.shadowTint || hex(0x1c1830);
   const tempColor = new THREE.Color();
   const whiteColor = new THREE.Color(0xffffff);
+
+  if (mode === "fir") {
+    // Allocate points weighted by tier area + narrow pointed apex spire
+    const tierWeights = FIR_TIERS.map((tr) => Math.pow(tr.R, 1.35) * (0.7 + tr.branches * 0.04));
+    const apexWeight = 0.038;
+    const totalW = tierWeights.reduce((a, b) => a + b, 0) + apexWeight;
+
+    // Pre-generate individual branch specs per tier (10-18 branches each)
+    const tierBranches = FIR_TIERS.map((tr, ti) => {
+      const arr = [];
+      for (let bi = 0; bi < tr.branches; bi += 1) {
+        const baseAngle = (bi / tr.branches) * Math.PI * 2 + ti * 0.43;
+        const angle = baseAngle + (rng() - 0.5) * (0.42 / tr.branches) * Math.PI;
+        const lenScale = 0.88 + rng() * 0.24; // +/-12% length variance
+        const droop = (0.045 + rng() * 0.035) * TREE_HEIGHT * (0.5 + 0.5 * (1 - tr.t));
+        const yJit = (rng() - 0.5) * 0.025 * TREE_HEIGHT;
+        arr.push({ angle, lenScale, droop, yJit });
+      }
+      return arr;
+    });
+
+    const pal = FIR_PALETTE;
+    const tmp = new THREE.Color();
+
+    for (let i = 0; i < count; i += 1) {
+      let pick = rng() * totalW;
+      let ti = 0;
+      let isApex = false;
+      while (ti < FIR_TIERS.length && pick > tierWeights[ti]) {
+        pick -= tierWeights[ti];
+        ti += 1;
+      }
+      if (ti >= FIR_TIERS.length) isApex = true;
+
+      let x = 0;
+      let y = 0;
+      let z = 0;
+      let isSparkle = 0;
+      let ptSize = 0.07 + rng() * 0.05; // fine grain: 0.07-0.12
+
+      if (isApex) {
+        // Narrow pointed tip above tier 7, ending at TREE_APEX_Y
+        const u = Math.pow(rng(), 0.72);
+        const yBase = TREE_BASE_Y + 0.895 * TREE_HEIGHT;
+        y = yBase + u * (TREE_APEX_Y - yBase);
+        const rMax = 0.052 * TREE_HEIGHT * (1 - u * 0.92);
+        const a = rng() * Math.PI * 2;
+        const r = rMax * (0.2 + 0.8 * Math.pow(rng(), 0.45));
+        x = Math.cos(a) * r;
+        z = Math.sin(a) * r;
+        const shadeRand = rng();
+        if (u > 0.72 || r > rMax * 0.78) {
+          tmp.copy(shadeRand > 0.45 ? pal.highlight : pal.tips);
+        } else if (shadeRand < 0.16) {
+          tmp.copy(pal.shadow);
+        } else if (shadeRand < 0.5) {
+          tmp.copy(pal.main);
+        } else {
+          tmp.copy(pal.light);
+        }
+      } else {
+        const tier = FIR_TIERS[ti];
+        const branches = tierBranches[ti];
+        const br = branches[Math.floor(rng() * branches.length)];
+
+        // Distance along branch: denser near inner trunk, feathery & gapped near tip
+        const u = Math.pow(rng(), 0.76);
+        const maxLen = tier.R * TREE_HEIGHT * br.lenScale;
+        const dist = u * maxLen;
+
+        // Slight initial droop that turns nearly horizontal at the end
+        const droopCurve = br.droop * (1 - Math.exp(-u * 2.8));
+        const yTierLow = TREE_BASE_Y + tier.t * TREE_HEIGHT;
+        const tierRise = (1 - u) * tier.heightFrac * TREE_HEIGHT * 0.88;
+
+        // Small alternating side sprigs branching off the main bough
+        const isSprig = u > 0.16 && rng() < 0.46;
+        let sideOffset = 0;
+        let forwardOffset = 0;
+        let thickness = (0.115 * (1 - u * 0.76) + 0.018) * (0.55 + 0.45 * (1 - tier.t));
+
+        if (isSprig) {
+          const sprigSlot = Math.floor(u * 5.5) + 0.5;
+          const sideSign = rng() < 0.5 ? -1 : 1;
+          const sprigLen = maxLen * (0.18 + rng() * 0.14) * (1 - u * 0.55);
+          const sprigU = rng();
+          sideOffset = sideSign * sprigLen * sprigU;
+          forwardOffset = sprigLen * sprigU * 0.42;
+          thickness *= 0.62;
+          // Slight gap randomness near outer tips
+          if (u > 0.82 && sprigU > 0.72 && rng() < 0.35) {
+            sideOffset *= 0.65;
+          }
+          void sprigSlot;
+        } else {
+          // Core needle cluster around main branch axis
+          sideOffset = (rng() - 0.5) * 2 * thickness * 1.45;
+        }
+
+        const localY = (rng() - 0.5) * 2; // -1 bottom .. +1 top
+        const yOffset = localY * thickness;
+
+        // Rotate branch + side sprig offsets into world XZ
+        const cosA = Math.cos(br.angle);
+        const sinA = Math.sin(br.angle);
+        const along = dist + forwardOffset;
+        x = cosA * along - sinA * sideOffset;
+        z = sinA * along + cosA * sideOffset;
+        y = yTierLow + tierRise - droopCurve + br.yJit + yOffset;
+
+        // Color from depth within THIS tier (NO bottom-to-top tree gradient!)
+        // Thin irregular navy band under each tier; lighter blue on upper faces and tips
+        const undersideSignal = localY + (1 - u) * 0.18 + (rng() - 0.5) * 0.28;
+        const tipLift = Math.pow(u, 1.55);
+
+        if (undersideSignal < -0.52 && rng() < 0.88) {
+          tmp.copy(rng() < 0.62 ? pal.deep : pal.shadow);
+        } else if (undersideSignal < -0.22) {
+          tmp.copy(rng() < 0.55 ? pal.shadow : pal.midDark);
+        } else if (tipLift > 0.58 && localY > -0.15) {
+          tmp.copy(rng() < 0.48 ? pal.tips : pal.highlight);
+        } else if (localY > 0.42) {
+          tmp.copy(rng() < 0.5 ? pal.highlight : pal.light);
+        } else if (localY > 0.05) {
+          tmp.copy(rng() < 0.55 ? pal.light : pal.main);
+        } else {
+          tmp.copy(rng() < 0.5 ? pal.main : pal.midDark);
+        }
+
+        // Occasional crisp white glint edge particle
+        if (u > 0.62 && localY > 0.35 && rng() < 0.008) {
+          isSparkle = 1;
+        }
+      }
+
+      // Tiny variance so the grain reads as crisp stippled foliage
+      const jit = 0.95 + rng() * 0.1;
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = z;
+      colors[i * 3] = Math.min(1, tmp.r * jit);
+      colors[i * 3 + 1] = Math.min(1, tmp.g * jit);
+      colors[i * 3 + 2] = Math.min(1, tmp.b * jit);
+      sizes[i] = ptSize * (isSparkle ? 1.45 : 1.0);
+      phases[i] = rng() * Math.PI * 2;
+      sparkles[i] = isSparkle;
+    }
+
+    return { positions, colors, sizes, phases, sparkles, count };
+  }
 
   for (let i = 0; i < FOLIAGE_COUNT; i += 1) {
     let x = 0;
@@ -664,11 +875,14 @@ function generateFoliageData(preset) {
       const bandSpread = (rng() - 0.5) * 0.95; // thick billowing ribbon cross-section
       const angle = baseAngle + bandSpread * 0.42;
 
-      const coneR = TREE_BASE_RADIUS * (1 - t * 0.92) + 0.08;
-      const thickness = (0.28 + 0.14 * (1 - t)) * Math.sqrt(rng());
+      const tipTaper = Math.pow(1 - t, 0.82);
+      const coneR = TREE_BASE_RADIUS * (1 - t * 0.97) + 0.025;
+      // Distinct sculptural spiral arms flaring outward near bottom & tapering sharply at apex
+      const armFlare = 1 + Math.sin(t * Math.PI * 2 * turns * 0.5) * 0.12 * tipTaper;
+      const thickness = (0.04 + 0.34 * tipTaper) * Math.pow(rng(), 0.45);
       const crossAngle = rng() * Math.PI * 2;
-      const r = Math.max(0.06, coneR + Math.cos(crossAngle) * thickness * 0.85);
-      const yJitter = Math.sin(crossAngle) * thickness * 0.65;
+      const r = Math.max(0.02, coneR * armFlare + Math.cos(crossAngle) * thickness * 0.92);
+      const yJitter = Math.sin(crossAngle) * thickness * 0.52;
 
       x = Math.cos(angle) * r;
       z = Math.sin(angle) * r;
@@ -711,7 +925,7 @@ function generateFoliageData(preset) {
     sparkles[i] = isSparkle;
   }
 
-  return { positions, colors, sizes, phases, sparkles };
+  return { positions, colors, sizes, phases, sparkles, count };
 }
 
 function generateTrunkData() {
@@ -761,34 +975,39 @@ function generateGarlandData(mode = "evergreen", colorHex = 0xffd584) {
   const sizes = new Float32Array(GARLAND_COUNT);
   const phases = new Float32Array(GARLAND_COUNT);
 
-  const baseCol = new THREE.Color(colorHex);
-  const warmWhite = new THREE.Color(0xfff8e2);
+  const isFir = mode === "fir";
+  const baseCol = isFir ? hexRaw(0xf8db95) : new THREE.Color(colorHex);
+  const warmWhite = isFir ? hexRaw(0xfff9ea) : new THREE.Color(0xfff8e2);
   const tmp = new THREE.Color();
-  const turns = 3.2;
+  const turns = isFir ? 2.95 : 3.2;
 
   for (let i = 0; i < GARLAND_COUNT; i += 1) {
     const frac = rng();
-    const y = TREE_BASE_Y + 0.22 + frac * (TREE_HEIGHT - 0.36);
-    const angle = frac * turns * Math.PI * 2 + 0.6;
-    const baseR = silhouetteRadiusAt(y, mode) + 0.14;
+    const y = TREE_BASE_Y + (isFir ? 0.38 : 0.22) + frac * (TREE_HEIGHT - (isFir ? 0.46 : 0.36));
+    const angle = frac * turns * Math.PI * 2 + (isFir ? 0.85 : 0.6);
+    const baseR = silhouetteRadiusAt(y, mode) + (isFir ? 0.44 * (1 - frac * 0.52) : 0.14);
 
-    // Loose magical stardust drift around the spiral path
-    const scatter = 0.08 + rng() * 0.2;
-    const aJit = (rng() - 0.5) * 0.22;
+    // Low tight scatter for fir's delicate floating ribbon
+    const scatter = isFir ? 0.035 + rng() * 0.08 : 0.08 + rng() * 0.2;
+    const aJit = (rng() - 0.5) * (isFir ? 0.09 : 0.22);
     const yJit = (rng() - 0.5) * scatter;
-    const r = baseR + (rng() - 0.4) * scatter;
+    const r = baseR + (rng() - 0.45) * scatter;
 
     positions[i * 3] = Math.cos(angle + aJit) * r;
     positions[i * 3 + 1] = y + yJit;
     positions[i * 3 + 2] = Math.sin(angle + aJit) * r;
 
-    const bright = Math.pow(rng(), 2.2);
+    const bright = Math.pow(rng(), isFir ? 3.2 : 2.2);
     tmp.copy(baseCol).lerp(warmWhite, bright);
     colors[i * 3] = tmp.r;
     colors[i * 3 + 1] = tmp.g;
     colors[i * 3 + 2] = tmp.b;
 
-    sizes[i] = bright > 0.65 ? 0.26 + rng() * 0.18 : 0.08 + rng() * 0.14;
+    if (isFir) {
+      sizes[i] = bright > 0.78 ? 0.22 + rng() * 0.12 : 0.045 + rng() * 0.065;
+    } else {
+      sizes[i] = bright > 0.65 ? 0.26 + rng() * 0.18 : 0.08 + rng() * 0.14;
+    }
     phases[i] = rng() * Math.PI * 2;
   }
 
@@ -973,6 +1192,7 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
 
   // --- Twinkling 4-Point Star Sparkle Sprites across the canopy ---
   const sparkleTex = createSparkleTexture();
+  const glintTex = createGlowTexture("rgba(255, 255, 255, 1)", "rgba(255, 255, 255, 0)");
   const sparkleSprites = [];
   const sparkleRng = mulberry32(77331);
   for (let i = 0; i < SPARKLE_COUNT; i += 1) {
@@ -1001,12 +1221,26 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
   }
 
   function placeSparkles(mode, colorHex) {
+    const isFir = mode === "fir";
     const col = new THREE.Color(colorHex);
-    for (const s of sparkleSprites) {
+    for (let i = 0; i < sparkleSprites.length; i += 1) {
+      const s = sparkleSprites[i];
+      if (isFir && i >= 120) {
+        s.sprite.visible = false;
+        continue;
+      }
+      s.sprite.visible = true;
+      const targetMap = isFir ? glintTex : sparkleTex;
+      if (s.sprite.material.map !== targetMap) {
+        s.sprite.material.map = targetMap;
+        s.sprite.material.needsUpdate = true;
+      }
       const y = TREE_BASE_Y + 0.18 + s.frac * (TREE_HEIGHT - 0.34);
-      const r = silhouetteRadiusAt(y, mode) + s.offset;
+      const r = silhouetteRadiusAt(y, mode) + (isFir ? 0.02 + (s.offset * 0.3) : s.offset);
       s.sprite.position.set(Math.cos(s.angle) * r, y, Math.sin(s.angle) * r);
       s.sprite.material.color.copy(col);
+      s.activeScale = isFir ? (0.05 + (i % 11) * 0.0045) : s.baseScale;
+      s.sprite.scale.set(s.activeScale, s.activeScale, 1);
     }
   }
 
@@ -1023,7 +1257,20 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     foliageGeo.attributes.aSize.needsUpdate = true;
     foliageGeo.attributes.aPhase.needsUpdate = true;
     foliageGeo.attributes.aSparkle.needsUpdate = true;
+    foliageGeo.setDrawRange(0, data.count || FOLIAGE_COUNT);
     foliageGeo.computeBoundingSphere();
+
+    // Adjust trunk radius (~0.04 * TREE_HEIGHT) and height for "fir" ONLY
+    if (currentMode === "fir") {
+      const targetScaleXZ = (0.04 * TREE_HEIGHT) / 0.29;
+      trunkPoints.scale.set(targetScaleXZ, 0.72, targetScaleXZ);
+      trunkCore.scale.set(targetScaleXZ, 0.72, targetScaleXZ);
+      trunkCore.position.y = 0.37;
+    } else {
+      trunkPoints.scale.set(1, 1, 1);
+      trunkCore.scale.set(1, 1, 1);
+      trunkCore.position.y = 0.52;
+    }
 
     const gData = generateGarlandData(currentMode, preset.garlandColor || 0xffd584);
     garlandGeo.attributes.position.array.set(gData.positions);
@@ -1113,13 +1360,13 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
       const n = letters.length;
       if (n === 1) {
         const y = 2.55;
-        const r = surfaceRadiusAt(y, Math.PI / 2) + 0.06;
+        const r = Math.max(0.18, surfaceRadiusAt(y, Math.PI / 2) - 0.04);
         return { id: letter.id, local: new THREE.Vector3(0, y, r) };
       }
       const frac = i / Math.max(1, n - 1);
       const y = TREE_BASE_Y + 0.56 + (1 - frac) * (customApexY - TREE_BASE_Y - 1.32);
       const angle = i * 2.3999632;
-      const r = surfaceRadiusAt(y, angle) + 0.05;
+      const r = Math.max(0.14, surfaceRadiusAt(y, angle) - 0.04);
       return {
         id: letter.id,
         local: new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r),
@@ -1161,7 +1408,7 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
       activeCustomModel = null;
     }
     customApexY = TREE_APEX_Y;
-    topperLocal.set(0, TREE_APEX_Y + 0.06, 0);
+    topperLocal.set(0, TREE_APEX_Y - 0.04, 0);
     proceduralGroup.visible = true;
     if (cachedLetters.length > 0) setOrnaments(cachedLetters);
   }
@@ -1249,27 +1496,55 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
   ro.observe(canvas);
   resize();
 
-  const topperLocal = new THREE.Vector3(0, TREE_APEX_Y + 0.06, 0);
+  const topperLocal = new THREE.Vector3(0, TREE_APEX_Y - 0.04, 0);
   const worldPos = new THREE.Vector3();
   const ndc = new THREE.Vector3();
   const centerAtY = new THREE.Vector3();
   const fovTan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
-  function projectPoint(localVec, rect) {
+  // Pre-allocated pool for visible ornaments so large letter counts cause zero GC churn
+  const visibleOrnaments = [];
+  const ornamentObjPool = [];
+  const CULL_FACING_MIN = -0.18;
+
+  function projectPointInto(localVec, rect, out) {
     worldPos.copy(localVec).applyMatrix4(root.matrixWorld);
-    ndc.copy(worldPos).project(camera);
-    const x = rect.left + (ndc.x * 0.5 + 0.5) * rect.width;
-    const y = rect.top + (-ndc.y * 0.5 + 0.5) * rect.height;
 
     const dist = Math.max(0.5, camera.position.distanceTo(worldPos));
-    const pxPerUnit = (rect.height * 0.5) / fovTan / dist;
-
     centerAtY.set(0, worldPos.y, 0);
     const centerDist = camera.position.distanceTo(centerAtY);
     const localR = Math.hypot(localVec.x, localVec.z);
-    const facing = localR > 0.05 ? (centerDist - dist) / localR : 1;
+    const rawFacing = localR > 0.05 ? (centerDist - dist) / localR : 1;
+    const facing = Math.max(-1, Math.min(1, rawFacing));
 
-    return { x, y, dist, pxPerUnit, facing: Math.max(-1, Math.min(1, facing)) };
+    // Fast backface cull: skip NDC projection completely for ornaments behind the tree
+    if (out && facing <= CULL_FACING_MIN) {
+      return false;
+    }
+
+    ndc.copy(worldPos).project(camera);
+    // Frustum cull: skip ornaments scrolled/zoomed well off-screen
+    if (out && (ndc.x < -1.18 || ndc.x > 1.18 || ndc.y < -1.18 || ndc.y > 1.18 || ndc.z > 1)) {
+      return false;
+    }
+
+    const x = rect.left + (ndc.x * 0.5 + 0.5) * rect.width;
+    const y = rect.top + (-ndc.y * 0.5 + 0.5) * rect.height;
+    const pxPerUnit = (rect.height * 0.5) / fovTan / dist;
+
+    if (out) {
+      out.x = x;
+      out.y = y;
+      out.dist = dist;
+      out.pxPerUnit = pxPerUnit;
+      out.facing = facing;
+      return true;
+    }
+    return { x, y, dist, pxPerUnit, facing };
+  }
+
+  function projectPoint(localVec, rect) {
+    return projectPointInto(localVec, rect, null);
   }
 
   let rafId = 0;
@@ -1304,7 +1579,7 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
         const pulse = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
         const flash = Math.pow(pulse, 3.0);
         s.sprite.material.opacity = 0.14 + flash * 0.86;
-        const sc = s.baseScale * (0.65 + flash * 0.85);
+        const sc = (s.activeScale || s.baseScale) * (0.65 + flash * 0.85);
         s.sprite.scale.set(sc, sc, 1);
       }
     }
@@ -1315,11 +1590,22 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     if (onProject) {
       const rect = canvas.getBoundingClientRect();
       const topper = projectPoint(topperLocal, rect);
-      const ornaments = ornamentAnchors.map((a) => ({
-        id: a.id,
-        ...projectPoint(a.local, rect),
-      }));
-      onProject({ topper, ornaments, rect });
+      visibleOrnaments.length = 0;
+      let visCount = 0;
+      for (let i = 0; i < ornamentAnchors.length; i += 1) {
+        const a = ornamentAnchors[i];
+        let slot = ornamentObjPool[visCount];
+        if (!slot) {
+          slot = { id: "", x: 0, y: 0, dist: 0, pxPerUnit: 0, facing: 0 };
+          ornamentObjPool[visCount] = slot;
+        }
+        if (projectPointInto(a.local, rect, slot)) {
+          slot.id = a.id;
+          visibleOrnaments[visCount] = slot;
+          visCount += 1;
+        }
+      }
+      onProject({ topper, ornaments: visibleOrnaments, rect });
     }
   }
 
@@ -1350,6 +1636,7 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
       foliageMat.dispose();
       garlandMat.dispose();
       sparkleTex.dispose();
+      glintTex.dispose();
       shadowTex.dispose();
       dracoLoader.dispose();
       renderer.dispose();
