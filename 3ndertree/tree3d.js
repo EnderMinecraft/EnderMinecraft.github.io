@@ -15,11 +15,15 @@ const TREE_APEX_Y = 4.62;
 const TREE_HEIGHT = TREE_APEX_Y - TREE_BASE_Y;
 const TREE_BASE_RADIUS = 1.98;
 
-const FOLIAGE_COUNT = 48000;
-const FOLIAGE_MAX_COUNT = 100000;
-const TRUNK_COUNT = 4800;
-const GARLAND_COUNT = 2200;
-const SPARKLE_COUNT = 260;
+const IS_MOBILE = typeof window !== "undefined" && (
+  /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "") ||
+  (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
+);
+const FOLIAGE_COUNT = IS_MOBILE ? 24000 : 48000;
+const FOLIAGE_MAX_COUNT = IS_MOBILE ? 45000 : 100000;
+const TRUNK_COUNT = IS_MOBILE ? 2200 : 4800;
+const GARLAND_COUNT = IS_MOBILE ? 1200 : 2200;
+const SPARKLE_COUNT = IS_MOBILE ? 120 : 260;
 
 // Deterministic PRNG so every silhouette stays balanced and crisp on load
 function mulberry32(seed) {
@@ -441,7 +445,7 @@ const FOLIAGE_VERT = /* glsl */ `
     vAlpha = aSparkle > 0.5 ? (0.85 + 0.15 * tw) : 1.0;
 
     float baseSize = aSize * uPixelRatio * (248.0 / dist) * sparkleBoost;
-    gl_PointSize = clamp(baseSize, 2.1, 32.0);
+    gl_PointSize = clamp(baseSize, 2.0, 22.0);
     gl_Position = projectionMatrix * mvPos;
   }
 `;
@@ -1073,11 +1077,11 @@ function sampleStyleFromImage(imageUrl, onReady) {
 export function createTree3D({ canvas, onProject, reducedMotion = false }) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !IS_MOBILE,
     alpha: true,
     powerPreference: "high-performance",
   });
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2);
   renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1484,7 +1488,7 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, rect.width);
     const h = Math.max(1, rect.height);
-    const nextPR = Math.min(window.devicePixelRatio || 1, 2);
+    const nextPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2);
     renderer.setPixelRatio(nextPR);
     shaderUniforms.uPixelRatio.value = nextPR;
     renderer.setSize(w, h, false);
