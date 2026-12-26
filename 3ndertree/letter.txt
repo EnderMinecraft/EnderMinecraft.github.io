@@ -1,16 +1,3 @@
-Title: Secret Santa note for Nguyễn Bảo Lan-11D3
-Ornament: ornament-shine-heart.webp
-Music: ĐỪNG YÊU THẰNG GIÀU, NÓ KHÔNG ĐẶT E LÊN HÀNG ĐẦU
-Music Name: ĐỪNG YÊU THẰNG GIÀU, NÓ KHÔNG ĐẶT E LÊN HÀNG ĐẦU
-
-[EN]
-Happy New Years
-
-[VI]
-Chúc các bạn k60 thi thật tốt cưới kì I nhé
-
----
-
 Title: Secret Santa note for Nguyễn Thùy Chi 11d1, Nguyễn Hiền Trang 11d6, Nguyễn Phương Mai 11d6, Nguyễn Duy Hải 11d4, Nguyễn Ngọc Chi 11a3
 Ornament: ornament-envelope.webp
 Music:
@@ -723,18 +710,6 @@ Xin chào d3 yêu, chúc các thành viên thân mến của 11d3 có một mùa
 
 ---
 
-Title: Secret Santa note for Nguyễn Khánh Linh lớp 11d7
-Ornament: ornament-santa.webp
-Music:
-
-[EN]
-
-
-[VI]
-ngồi cùng lét mik thấy rất sợ hãi, hãy tránh xa minh ra Kl trĩ nhé
-
----
-
 Title: Secret Santa note for Lê Tiến Dũng - 10A8 - K61
 Ornament: ornament-house.webp
 Music: ./assets/music/chang-giong-giang-sinh-lu-0m27s-0m57s.mp3
@@ -1312,19 +1287,6 @@ Chúc cho các bạn luôn vui vẻ,
 Bảng vàng điểm đỏ thật là cao.
 Giáng sinh rộn rã tiếng cười nói,
 Rạng rỡ nụ cười tựa ánh sao!
-
----
-
-Title: Secret Santa note for Đừng yêu thằng giàu, nó không đặt em lên hàng đầu Chỉ anh dân lao động mới đủ thể lực đưa vào trong uỳnh uỵch uỳnh uỵch. Như đoàn tàu nặng bằng một em mẩy Như màn thầu đẩy vòng ba em nẩy Như đàn bầu, đập thủy điện nay xả toàn cầu.  Không làm màu, em mê anh bởi vì anh sâu ( sâu lắm ) Chắc bởi vì anh hiền, nên là đàn bà toàn tranh nhau Không ngủ được dừng lại, nên anh đã thức nhiều canh thâu Mong đêm nay em ru anh ngủ, anh thề không làm gì em đâu ga Ga lăng nhưng anh không dây với mấy nhỏ bợ đít 3 năm từ khi thiên thần nhỏ của anh bị lộ clip Bé nó mê anh to, bé nó chả phải lo về độ khít Hàng của anh chạy mượt như trong não đã gắn một bộ chip Nếu không vì Covid anh đã tít ở trên mặt trăng Anh đang băm chị Hằng cho hai chân chị giang thẳng căng Quay video lại rồi anh quăng thẳng xuống hạ giới Huynh đệ bốn phương trời chung tay làm quả lọ thật hăng Bật lưới bí mật ,rằng anh thuộc dòng dõi quý tộc Anh phải giả vờ khổ để anh biết ai có ý thật **Bình dân** mà giản dị nhưng gặp đầu gấu là anh xin tí mật Sống anh luôn phải có kỷ luật, hái lượm săn bắt cho ví chật Anh đéo biết tại sao bản thân tự dưng lại viết nhạc Phật bắt anh truyền đạt vì anh trải nhiều kiếp nạn Những gì đã nói ra là sâu thâm tâm anh đã quyết làm Khéo từ sau bài này chính thức anh mở cửa niết bàn  Đừng yêu thằng giàu, nó không đặt em lên hàng đầu Chỉ anh dân lao động mới đủ thể lực đưa vào trong uỳnh uỵch uỳnh uỵch. Như đoàn tàu nặng bằng một em mẩy Như màn thầu đẩy vòng ba em nẩy Như đàn bầu, đập thủy điện nay xả toàn cầu
-Ornament: ornament-reindeer.webp
-Music: ./assets/music/phia-sau-mot-co-gai-soobin-1m00s-1m30s.mp3
-Music Name: phía sau 1 cô gái-Soobin
-
-[EN]
-i miss my ex so much
-
-[VI]
-merry christmas
 
 ---
 
