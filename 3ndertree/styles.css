@@ -1407,3 +1407,12 @@ input {
     filter: none;
   }
 }
+
+/* Recipient names: wrap onto up to 3 lines instead of being cut off */
+.letter-card__title {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

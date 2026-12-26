@@ -194,6 +194,8 @@ function saveReadIds() {
 }
 
 const FIXED_FROM = "Secret Santa";
+// Ngày ghi trên mọi thư: sửa tại đây nếu cần
+const LETTER_DATE = "Christmas 2026";
 const FIXED_TAG = "Secret Santa";
 
 function formatDynamicDate(date = new Date()) {
@@ -213,7 +215,7 @@ function parseLetterText(rawText) {
     .map((block) => block.trim())
     .filter(Boolean);
 
-  const dynamicDate = formatDynamicDate();
+  const dynamicDate = LETTER_DATE;
 
   return blocks.map((block, index) => {
     const lines = block.split("\n");
@@ -268,7 +270,7 @@ function parseLetterText(rawText) {
     return {
       id: `letter-${index + 1}`,
       index,
-      title: headers.title || `Note ${index + 1}`,
+      title: (headers.title || "").replace(/^Secret Santa note for\s*/i, "") || `Note ${index + 1}`,
       from: FIXED_FROM,
       tag: FIXED_TAG,
       date: dynamicDate,

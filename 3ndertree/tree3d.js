@@ -1560,6 +1560,7 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
+    if (paused) return;
 
     if (autoSpin && !isDragging && !paused) {
       targetYaw += dt * 0.24;
@@ -1570,7 +1571,9 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     zoomZ += (targetZoomZ - zoomZ) * Math.min(1, dt * 7);
 
     root.rotation.y = yaw;
-    camera.position.set(0, 2.35 + pitch * 2.8, zoomZ);
+    // Narrow (portrait) screens: move the camera back so the whole tree fits
+    const fit = Math.max(1, 0.85 / camera.aspect);
+    camera.position.set(0, 2.35 + pitch * 2.8, zoomZ * fit);
     camera.lookAt(0, 2.15, 0);
 
     if (trainCars && !reducedMotion && !paused) {
