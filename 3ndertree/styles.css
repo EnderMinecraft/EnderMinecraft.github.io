@@ -142,6 +142,20 @@ input {
   flex-shrink: 0;
 }
 
+.topbar {
+  transition: background-color 0.36s var(--ease-morph), box-shadow 0.36s var(--ease-morph);
+}
+
+.app[data-view="dashboard"] .topbar {
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 28, 23, 0.94) 0%,
+    rgba(9, 28, 23, 0.86) 76%,
+    rgba(9, 28, 23, 0) 100%
+  );
+  padding-bottom: 18px;
+}
+
 .view-switch {
   display: inline-flex;
   align-items: center;
@@ -451,7 +465,7 @@ input {
   z-index: 20;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 84px max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  padding: calc(88px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(108px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   /* Semi-translucent dark-green Windows 11 Mica-like backplate (iOS-safe: static blur, animate opacity/transform only) */
   background:
     radial-gradient(120% 90% at 86% 12%, rgba(44, 96, 76, 0.30) 0%, transparent 56%),
@@ -1053,7 +1067,45 @@ input {
 @media (max-width: 640px) {
   .topbar {
     flex-wrap: wrap;
-    padding-top: max(10px, env(safe-area-inset-top));
+    gap: 10px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .topbar__title {
+    flex: 1 1 100%;
+  }
+
+  .topbar__controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .dashboard-view {
+    padding-top: calc(158px + env(safe-area-inset-top));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: max(116px, env(safe-area-inset-bottom));
+  }
+
+  .dashboard-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar-right {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .toolbar-right .search-box {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .toolbar-right .search-box input {
+    width: 100%;
   }
 
   .dashboard-stats {
