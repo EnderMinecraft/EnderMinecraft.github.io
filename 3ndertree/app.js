@@ -329,28 +329,67 @@ function renderStats() {
       : `${total} ${total === 1 ? "letter" : "letters"} · ${readCount} read`;
 }
 
+const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+let sharedTooltipEl = null;
+
+function ensureSharedTooltip() {
+  if (!FINE_POINTER) return null;
+  if (!sharedTooltipEl) {
+    sharedTooltipEl = document.createElement("span");
+    sharedTooltipEl.className = "ornament-tooltip";
+    sharedTooltipEl.setAttribute("aria-hidden", "true");
+  }
+  return sharedTooltipEl;
+}
+
+function showSharedTooltip(btn) {
+  const tip = ensureSharedTooltip();
+  if (!tip || !btn) return;
+  const title = btn.dataset.title || "";
+  if (!title) return;
+  tip.textContent = title;
+  const rect = btn.getBoundingClientRect();
+  tip.style.transform = `translate3d(${(rect.left + rect.width / 2).toFixed(1)}px, ${(rect.top - 6).toFixed(1)}px, 0) translate(-50%, -100%)`;
+  tip.classList.add("is-visible");
+}
+
+function hideSharedTooltip() {
+  if (sharedTooltipEl) {
+    sharedTooltipEl.classList.remove("is-visible");
+  }
+}
+
 function renderOrnaments() {
   els.ornamentLayer.innerHTML = "";
   ornamentElMap.clear();
   lastVisibleIds.clear();
   nextVisibleIds.clear();
   const total = state.letters.length;
+  const isDense = total > 24;
+  els.ornamentLayer.classList.toggle("is-dense", isDense);
   const size = total <= 3 ? "66px" : total <= 8 ? "58px" : "50px";
 
+  const frag = document.createDocumentFragment();
   state.letters.forEach((letter, index) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "ornament-btn";
     if (state.readIds.has(letter.id)) btn.classList.add("is-read");
     btn.dataset.letterId = letter.id;
-    btn.style.setProperty("--size", size);
-    btn.style.setProperty("--sway-dur", `${3.8 + (index % 5) * 0.45}s`);
-    btn.style.setProperty("--sway-delay", `${-(index * 0.65)}s`);
+    btn.dataset.letterIndex = String(letter.index);
+    btn.dataset.title = letter.title;
+    btn.style.width = size;
+    btn.style.height = size;
+    if (!isDense) {
+      btn.style.setProperty("--sway-dur", `${3.8 + (index % 5) * 0.45}s`);
+      btn.style.setProperty("--sway-delay", `${-(index * 0.65)}s`);
+    }
     btn.setAttribute("aria-label", `Read ${letter.title} from ${letter.from}`);
 
     if (state.has3D) {
       btn.style.left = "0px";
       btn.style.top = "0px";
+      btn._mode = "3d";
       btn.classList.add("is-culled");
     } else {
       const slot = FALLBACK_SLOTS[index % FALLBACK_SLOTS.length];
@@ -365,22 +404,24 @@ function renderOrnaments() {
     img.src = letter.ornament;
     img.alt = "";
     img.draggable = false;
+    img.decoding = "async";
 
     const dot = document.createElement("span");
     dot.className = "ornament-dot";
     dot.setAttribute("aria-hidden", "true");
 
-    const tooltip = document.createElement("span");
-    tooltip.className = "ornament-tooltip";
-    tooltip.textContent = letter.title;
-
     inner.append(img, dot);
-    btn.append(inner, tooltip);
-
-    btn.addEventListener("click", () => openLetter(letter.index));
-    els.ornamentLayer.appendChild(btn);
+    btn.appendChild(inner);
+    frag.appendChild(btn);
     ornamentElMap.set(letter.id, btn);
   });
+
+  const tip = ensureSharedTooltip();
+  if (tip) {
+    tip.classList.remove("is-visible");
+    frag.appendChild(tip);
+  }
+  els.ornamentLayer.appendChild(frag);
 
   if (tree3d) {
     tree3d.setOrnaments(state.letters);
@@ -390,10 +431,19 @@ function renderOrnaments() {
 function apply3DProjection({ topper, ornaments }) {
   // Project the star topper using true perspective world units
   if (topper) {
+    const tx = topper.x.toFixed(1);
+    const ty = topper.y.toFixed(1);
+    if (els.treeTopper._lastX !== tx || els.treeTopper._lastY !== ty) {
+      if (els.treeTopper._mode !== "3d") {
+        els.treeTopper.style.left = "0px";
+        els.treeTopper.style.top = "0px";
+        els.treeTopper._mode = "3d";
+      }
+      els.treeTopper.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -56%)`;
+      els.treeTopper._lastX = tx;
+      els.treeTopper._lastY = ty;
+    }
     const starSize = Math.max(38, Math.min(128, topper.pxPerUnit * 0.66)).toFixed(1);
-    els.treeTopper.style.left = "0px";
-    els.treeTopper.style.top = "0px";
-    els.treeTopper.style.transform = `translate3d(${topper.x.toFixed(1)}px, ${topper.y.toFixed(1)}px, 0) translate(-50%, -56%)`;
     if (els.treeTopper._lastSize !== starSize) {
       els.treeTopper.style.width = `${starSize}px`;
       els.treeTopper.style.height = `${starSize}px`;
@@ -416,18 +466,25 @@ function apply3DProjection({ topper, ornaments }) {
       el.style.top = "0px";
       el._mode = "3d";
     }
-    if (el.classList.contains("is-culled")) {
+    if (el._culled !== false) {
       el.classList.remove("is-culled");
+      el._culled = false;
     }
 
-    // GPU-composited transform instead of layout-triggering left/top updates
-    el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${o.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+    // GPU-composited transform — skip write when position hasn't moved
+    const rx = (Math.round(o.x * 2) * 0.5).toFixed(1);
+    const ry = (Math.round(o.y * 2) * 0.5).toFixed(1);
+    if (el._lastX !== rx || el._lastY !== ry) {
+      el.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      el._lastX = rx;
+      el._lastY = ry;
+    }
 
-    // True perspective size matching the 3D tree scale (write only when changed noticeably)
-    const worldSize = 0.46;
-    const px = Math.max(24, Math.min(72, o.pxPerUnit * worldSize)).toFixed(1);
+    // Direct width/height writes avoid custom-property cascade recalcs per frame
+    const px = Math.round(Math.max(24, Math.min(72, o.pxPerUnit * 0.46)));
     if (el._lastSize !== px) {
-      el.style.setProperty("--size", `${px}px`);
+      el.style.width = `${px}px`;
+      el.style.height = `${px}px`;
       el._lastSize = px;
     }
 
@@ -440,13 +497,13 @@ function apply3DProjection({ topper, ornaments }) {
         : ((o.facing + 0.18) / 0.24).toFixed(2);
 
     if (el._lastOpacity !== opacity) {
-      el.style.setProperty("--depth-opacity", opacity);
+      el.style.opacity = opacity;
       el._lastOpacity = opacity;
     }
 
-    const z = String(Math.round(100 + o.facing * 80));
+    const z = Math.round(100 + o.facing * 80);
     if (el._lastZ !== z) {
-      el.style.zIndex = z;
+      el.style.zIndex = String(z);
       el._lastZ = z;
     }
 
@@ -460,7 +517,10 @@ function apply3DProjection({ topper, ornaments }) {
   for (const prevId of lastVisibleIds) {
     if (!nextVisibleIds.has(prevId)) {
       const el = ornamentElMap.get(prevId);
-      if (el) el.classList.add("is-culled");
+      if (el && el._culled !== true) {
+        el.classList.add("is-culled");
+        el._culled = true;
+      }
     }
   }
 
@@ -495,7 +555,7 @@ function renderDashboardCards() {
     card.innerHTML = `
       <div class="letter-card__top">
         <div class="letter-card__icon">
-          <img src="${letter.ornament}" alt="" draggable="false" />
+          <img src="${letter.ornament}" alt="" draggable="false" decoding="async" />
         </div>
         <div class="letter-card__heading">
           <h3 class="letter-card__title"></h3>
@@ -1254,6 +1314,7 @@ async function init3DTree() {
       el.style.left = "0px";
       el.style.top = "0px";
       el._mode = "3d";
+      el._culled = true;
       el.classList.add("is-culled");
     }
     lastVisibleIds.clear();
@@ -1291,6 +1352,30 @@ async function fetchStaticLetters() {
 }
 
 function bindEvents() {
+  els.ornamentLayer.addEventListener("click", (e) => {
+    const btn = e.target.closest(".ornament-btn");
+    if (!btn) return;
+    const idx = Number(btn.dataset.letterIndex);
+    if (!Number.isNaN(idx)) openLetter(idx);
+  });
+  if (FINE_POINTER) {
+    els.ornamentLayer.addEventListener("pointerover", (e) => {
+      const btn = e.target.closest(".ornament-btn");
+      if (btn) showSharedTooltip(btn);
+    });
+    els.ornamentLayer.addEventListener("pointerout", (e) => {
+      const btn = e.target.closest(".ornament-btn");
+      if (btn && !btn.contains(e.relatedTarget)) hideSharedTooltip();
+    });
+    els.ornamentLayer.addEventListener("focusin", (e) => {
+      const btn = e.target.closest(".ornament-btn");
+      if (btn) showSharedTooltip(btn);
+    });
+    els.ornamentLayer.addEventListener("focusout", (e) => {
+      const btn = e.target.closest(".ornament-btn");
+      if (btn) hideSharedTooltip();
+    });
+  }
   els.btnViewTree.addEventListener("click", () => transitionToView("tree"));
   els.btnViewDashboard.addEventListener("click", () => transitionToView("dashboard"));
   els.btnOpenDashboard.addEventListener("click", () => transitionToView("dashboard"));

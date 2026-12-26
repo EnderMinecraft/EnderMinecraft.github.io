@@ -1484,8 +1484,10 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     { passive: false }
   );
 
+  let cachedRect = null;
   function resize() {
     const rect = canvas.getBoundingClientRect();
+    cachedRect = rect;
     const w = Math.max(1, rect.width);
     const h = Math.max(1, rect.height);
     const nextPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2);
@@ -1591,8 +1593,8 @@ export function createTree3D({ canvas, onProject, reducedMotion = false }) {
     root.updateMatrixWorld();
     renderer.render(scene, camera);
 
-    if (onProject) {
-      const rect = canvas.getBoundingClientRect();
+    if (onProject && !paused) {
+      const rect = cachedRect || (cachedRect = canvas.getBoundingClientRect());
       const topper = projectPoint(topperLocal, rect);
       visibleOrnaments.length = 0;
       let visCount = 0;
